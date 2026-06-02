@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EyeonicHUB – Contact Lenses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+
+<!-- docx.js for proper Word document generation -->
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo-img-link"><img src="./asset/image.png" alt="EyeonicHUB" class="nav-logo-svg"></a>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="brands.html">Brands <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="brands.html?brand=Ray-Ban">Ray-Ban</a></li>
+          <li><a href="brands.html?brand=Oakley">Oakley</a></li>
+          <li><a href="brands.html?brand=Gucci">Gucci</a></li>
+          <li><a href="brands.html?brand=Prada">Prada</a></li>
+          <li><a href="brands.html?brand=Versace">Versace</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="sunglasses.html">Sunglasses <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="sunglasses.html?brand=Ray-Ban">Ray-Ban</a></li>
+          <li><a href="sunglasses.html?brand=Oakley">Oakley</a></li>
+          <li><a href="sunglasses.html?brand=Gucci">Gucci</a></li>
+          <li><a href="sunglasses.html?brand=Prada">Prada</a></li>
+          <li><a href="sunglasses.html?brand=Versace">Versace</a></li>
+        </ul>
+      </li>
+      <li><a href="lenses.html" class="active">Lenses</a></li>
+      <li><a href="compare.html">Compare</a></li>
+      <li class="dropdown contact-dropdown">
+        <a href="contact.html">Contact <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu contact-dropdown-menu">
+          <li><i class="fas fa-map-marker-alt"></i> Shop 12, Eyeonic Plaza, M.A. Jinnah Road, Karachi</li>
+          <li><i class="fas fa-phone"></i> +92 300 1234567 | +92 21 34567890</li>
+          <li><i class="fas fa-envelope"></i> info@eyeonichub.com</li>
+          <li><i class="fas fa-clock"></i> Mon-Sat: 10AM-9PM | Sun: 12PM-7PM</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-icons" id="navIcons"></div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Contact <span>Lenses</span></h1>
+  <p>Premium daily and monthly contact lenses for clear vision</p>
+</div>
+
+<div class="lens-types">
+  <button class="lens-btn active" data-type="all">All Lenses</button>
+  <button class="lens-btn" data-type="daily">Daily Contacts</button>
+  <button class="lens-btn" data-type="monthly">Monthly Contacts</button>
+  <button class="lens-btn" data-type="colored">Colored Lenses</button>
+  <button class="lens-btn" data-type="toric">Toric / Astigmatism</button>
+</div>
+
+<div class="lens-grid" id="lensGrid"></div>
+
+<div class="info-section" style="max-width:1200px; margin:60px auto; padding:40px; background:var(--dark3); border-radius:24px; border:1px solid var(--border);">
+  <h2 style="color:var(--gold); margin-bottom:20px; text-align:center;">📋 Lens Care Instructions</h2>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px;">
+    <div><i class="fas fa-hands-wash" style="color:var(--gold); margin-right:10px;"></i> Wash hands before handling lenses</div>
+    <div><i class="fas fa-fill-drip" style="color:var(--gold); margin-right:10px;"></i> Use fresh solution every time</div>
+    <div><i class="fas fa-clock" style="color:var(--gold); margin-right:10px;"></i> Never sleep with daily lenses</div>
+    <div><i class="fas fa-calendar-week" style="color:var(--gold); margin-right:10px;"></i> Replace as per schedule</div>
+    <div><i class="fas fa-eye-slash" style="color:var(--gold); margin-right:10px;"></i> Remove before swimming</div>
+    <div><i class="fas fa-box" style="color:var(--gold); margin-right:10px;"></i> Replace lens case every 3 months</div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><img src="./asset/image.png" alt="EyeonicHUB" style="height:70px;width:auto;display:block;margin-bottom:8px;"><p>Premium eyewear for the bold.</p><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div>
+    <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="index.html">Home</a></li><li><a href="brands.html">Brands</a></li><li><a href="sunglasses.html">Sunglasses</a></li><li><a href="lenses.html">Lenses</a></li><li><a href="compare.html">Compare</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p><p><i class="fas fa-envelope"></i> info@eyeonichub.com</p><p><i class="fas fa-phone"></i> +92 300 1234567</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 EyeonicHUB. All Rights Reserved.</p></div>
+</footer>
+
+<script>
+var Eyeonic = { cart: [], wishlist: [] };
+
+function loadStorage() {
+  var savedCart = localStorage.getItem('eyeonic_cart');
+  var savedWish = localStorage.getItem('eyeonic_wishlist');
+  if(savedCart) Eyeonic.cart = JSON.parse(savedCart);
+  if(savedWish) Eyeonic.wishlist = JSON.parse(savedWish);
+}
+function saveStorage() {
+  localStorage.setItem('eyeonic_cart', JSON.stringify(Eyeonic.cart));
+  localStorage.setItem('eyeonic_wishlist', JSON.stringify(Eyeonic.wishlist));
+}
+loadStorage();
+
+var lensData = [
+  {
+    id:2001, name:"Acuvue Oasys 1-Day", brand:"Johnson & Johnson", type:"daily",
+    price:45, img:"https://i.pinimg.com/1200x/6b/c9/7c/6bc97c68913a23b487cb75343334dcfe.jpg",
+    features:["UV Block","HydraLuxe Technology","30 Lenses/Box","High Oxygen"],
+    description:"Premium daily disposable lenses with moisture technology",
+    specs:{ material:"Senofilcon A", waterContent:"38%", oxygenTransmission:"121 Dk/t", diameter:"14.3mm", baseCurve:"8.5mm", replacement:"Daily" },
+    badge:null
+  },
+  {
+    id:2002, name:"Bausch+Lomb Ultra", brand:"Bausch & Lomb", type:"monthly",
+    price:38, img:"https://i.pinimg.com/736x/b9/88/e0/b988e0fc32cf00f1d91570d61223c90a.jpg",
+    features:["MoistureSeal Technology","Blue Light Filter","6 Lenses/Box","Extended Wear"],
+    description:"Monthly lenses with blue light protection and superior comfort",
+    specs:{ material:"Samfilcon A", waterContent:"46%", oxygenTransmission:"163 Dk/t", diameter:"14.2mm", baseCurve:"8.5mm", replacement:"Monthly" },
+    badge:null
+  },
+  {
+    id:2003, name:"FreshLook Colorblends", brand:"Alcon", type:"colored",
+    price:32, img:"https://i.pinimg.com/1200x/e3/3a/e4/e33ae49f13365a3bfdd9810184729ee1.jpg",
+    features:["12 Color Options","UV Block","Natural 3-Tone Blend","Monthly Use"],
+    description:"Color contact lenses with natural 3-tone technology for realistic look",
+    specs:{ material:"Phemfilcon A", waterContent:"55%", oxygenTransmission:"33 Dk/t", diameter:"14.5mm", baseCurve:"8.6mm", replacement:"Monthly" },
+    badge:"✨ Best Seller"
+  },
+  {
+    id:2004, name:"Dailies Total1", brand:"Alcon", type:"daily",
+    price:55, img:"https://i.pinimg.com/1200x/07/da/8e/07da8ea95bb12f8073e59295a4e096ba.jpg",
+    features:["Water Gradient Technology","Astigmatism","90 Lenses/Box","Silicone Hydrogel"],
+    description:"Premium daily lenses with water gradient surface for maximum comfort",
+    specs:{ material:"Delefilcon A", waterContent:"33-80%", oxygenTransmission:"156 Dk/t", diameter:"14.1mm", baseCurve:"8.5mm", replacement:"Daily" },
+    badge:"⭐ Premium Pick"
+  },
+  {
+    id:2005, name:"Air Optix Plus HydraGlyde", brand:"Alcon", type:"monthly",
+    price:42, img:"https://i.pinimg.com/1200x/22/ab/82/22ab829a88ac43c390143200d43624f6.jpg",
+    features:["HydraGlyde Moisture Matrix","SmartShield Technology","6 Lenses/Box","High Oxygen"],
+    description:"High oxygen permeability monthly lenses with superior deposit resistance",
+    specs:{ material:"Lotrafilcon B", waterContent:"33%", oxygenTransmission:"138 Dk/t", diameter:"14.2mm", baseCurve:"8.6mm", replacement:"Monthly" },
+    badge:null
+  },
+  {
+    id:2006, name:"MyDay Daily Disposable", brand:"CooperVision", type:"daily",
+    price:48, img:"https://i.pinimg.com/736x/49/83/04/498304ad223efa51395e680694bdbed3.jpg",
+    features:["Smart Silicone Technology","UV Block","30 Lenses/Box","Breathable"],
+    description:"Daily lenses with all-day comfort and exceptional clarity",
+    specs:{ material:"Stenfilcon A", waterContent:"54%", oxygenTransmission:"100 Dk/t", diameter:"14.2mm", baseCurve:"8.4mm", replacement:"Daily" },
+    badge:null
+  },
+  {
+    id:2007, name:"Biofinity Toric", brand:"CooperVision", type:"toric",
+    price:52, img:"https://i.pinimg.com/736x/6e/d4/72/6ed47209a13a14ca3ea3d87e314b3e15.jpg",
+    features:["Aquaform Technology","Astigmatism Correction","6 Lenses/Box","Continuous Wear"],
+    description:"Monthly toric lenses specifically designed for astigmatism with stable vision",
+    specs:{ material:"Comfilcon A", waterContent:"48%", oxygenTransmission:"160 Dk/t", diameter:"14.5mm", baseCurve:"8.7mm", replacement:"Monthly" },
+    badge:"🎯 Astigmatism"
+  },
+  {
+    id:2008, name:"Soflens Daily Disposable", brand:"Bausch & Lomb", type:"daily",
+    price:29, img:"https://i.pinimg.com/736x/79/71/ef/7971efe50a0d18c4b24d91cedbae4b3f.jpg",
+    features:["AsphAIre Technology","Natural Visibility Tint","30 Lenses/Box","Budget Friendly"],
+    description:"Comfortable daily lenses with natural visibility tint at an affordable price",
+    specs:{ material:"Hilafilcon B", waterContent:"59%", oxygenTransmission:"26 Dk/t", diameter:"14.2mm", baseCurve:"8.6mm", replacement:"Daily" },
+    badge:"💰 Best Value"
+  },
+  {
+    id:2009, name:"Precision1 Daily", brand:"Alcon", type:"daily",
+    price:50, img:"https://i1-c.pinimg.com/736x/39/06/a8/3906a8aa65b8216fa474b2a4403e30d5.jpg",
+    features:["SMARTSURFACE Technology","97% Water Surface","30 Lenses/Box","Silicone Hydrogel"],
+    description:"Next-gen daily lenses with 97% water surface layer for outstanding comfort",
+    specs:{ material:"Verofilcon A", waterContent:"51%", oxygenTransmission:"100 Dk/t", diameter:"14.3mm", baseCurve:"8.3mm", replacement:"Daily" },
+    badge:"🆕 New Arrival"
+  },
+  {
+    id:2010, name:"Acuvue Define Natural Shine", brand:"Johnson & Johnson", type:"colored",
+    price:36, img:"https://i1-c.pinimg.com/1200x/05/32/bd/0532bd41ebb8331973d7668af68fde4c.jpg",
+    features:["LACREON Technology","Natural Enhancement","30 Lenses/Box","UV Protection"],
+    description:"Color enhancing daily lenses that make your natural eye color pop beautifully",
+    specs:{ material:"Etafilcon A", waterContent:"58%", oxygenTransmission:"33 Dk/t", diameter:"14.5mm", baseCurve:"8.5mm", replacement:"Daily" },
+    badge:"💎 Luxury"
+  },
+  {
+    id:2011, name:"Biofinity Extended Wear", brand:"CooperVision", type:"monthly",
+    price:44, img:"https://i1-c.pinimg.com/1200x/43/9d/40/439d4081db2032b06a0648276d11e37c.jpg",
+    features:["Aquaform Comfort Science","30-Day Continuous Wear","6 Lenses/Box","Maximum Oxygen"],
+    description:"Monthly lenses approved for up to 30 nights continuous extended wear",
+    specs:{ material:"Comfilcon A", waterContent:"48%", oxygenTransmission:"160 Dk/t", diameter:"14.0mm", baseCurve:"8.6mm", replacement:"Monthly (Extended)" },
+    badge:"🌙 Extended Wear"
+  },
+  {
+    id:2012, name:"Avaira Vitality Toric", brand:"CooperVision", type:"toric",
+    price:47, img:"https://i1-c.pinimg.com/1200x/e4/6e/20/e46e207b554e28b360bb941f9c79ddfe.jpg",
+    features:["Silicone Hydrogel","Astigmatism","6 Lenses/Box","UV Blocking"],
+    description:"Two-week toric lenses offering stable vision correction for astigmatism",
+    specs:{ material:"Fanfilcon A", waterContent:"55%", oxygenTransmission:"130 Dk/t", diameter:"14.5mm", baseCurve:"8.5mm", replacement:"2-Weekly" },
+    badge:"👁 2-Week Wear"
+  }
+];
+
+/* ========== CART / WISHLIST ========== */
+function addLensToCart(id) {
+  var product = lensData.find(function(l){ return l.id === id; });
+  if(!product) return;
+  var found = Eyeonic.cart.find(function(c){ return c.id === id; });
+  if(found) { found.qty = (found.qty || 1) + 1; }
+  else { Eyeonic.cart.push({ id: product.id, name: product.name, price: product.price, qty: 1, img: product.img, category: 'lens' }); }
+  saveStorage();
+  updateNavIcons();
+  showToast('Added to Cart!', '#c9a84c', 'fa-shopping-bag');
+}
+
+function toggleLensWishlist(id) {
+  var product = lensData.find(function(l){ return l.id === id; });
+  if(!product) return;
+  var idx = Eyeonic.wishlist.findIndex(function(w){ return w.id === id; });
+  if(idx === -1) { Eyeonic.wishlist.push(product); showToast('Added to Wishlist!', '#f43f5e', 'fa-heart'); }
+  else { Eyeonic.wishlist.splice(idx, 1); showToast('Removed from Wishlist!', '#666', 'fa-heart-broken'); }
+  saveStorage();
+  updateNavIcons();
+}
+
+/* ========== WORD DOWNLOAD (proper .docx) ========== */
+function downloadLensSpecs(id) {
+  var lens = lensData.find(function(l){ return l.id === id; });
+  if(!lens) return;
+
+  // Check if docx library loaded
+  if(typeof docx === 'undefined') {
+    showToast('Library loading... try again', '#e74c3c', 'fa-exclamation-circle');
+    return;
+  }
+
+  var d = docx;
+  var typeLabel = lens.type === 'daily' ? 'Daily Disposable' :
+                  lens.type === 'monthly' ? 'Monthly Disposable' :
+                  lens.type === 'colored' ? 'Colored / Enhancement' : 'Toric (Astigmatism)';
+
+  var goldHex = "C9A84C";
+  var darkHex = "1A1A1A";
+  var grayHex = "555555";
+  var borderColor = "E0C87A";
+
+  // Helper: bold label + normal value row
+  function specRow(label, value) {
+    return new d.TableRow({
+      children: [
+        new d.TableCell({
+          width: { size: 3000, type: d.WidthType.DXA },
+          borders: { top:{style:d.BorderStyle.SINGLE,size:1,color:"EEEEEE"}, bottom:{style:d.BorderStyle.SINGLE,size:1,color:"EEEEEE"}, left:{style:d.BorderStyle.SINGLE,size:1,color:"EEEEEE"}, right:{style:d.BorderStyle.SINGLE,size:1,color:"EEEEEE"} },
+          shading: { fill: "F9F6EE", type: d.ShadingType.CLEAR },
+          margins: { top:80, bottom:80, left:120, right:120 },
+          children: [new d.Paragraph({ children: [new d.TextRun({ text: label, bold: true, color: darkHex, font: "Arial", size: 22 })] })]
+        }),
+        new d.TableCell({
+          width: { size: 6360, type: d.WidthType.DXA },
+          borders: { top:{style:d.BorderStyle.SINGLE,size:1,color:"EEEEEE"}, bottom:{style:d.BorderStyle.SINGLE,size:1,color:"EEEEEE"}, left:{style:d.BorderStyle.SINGLE,size:1,color:"EEEEEE"}, right:{style:d.BorderStyle.SINGLE,size:1,color:"EEEEEE"} },
+          margins: { top:80, bottom:80, left:120, right:120 },
+          children: [new d.Paragraph({ children: [new d.TextRun({ text: value, color: grayHex, font: "Arial", size: 22 })] })]
+        })
+      ]
+    });
+  }
+
+  // Feature bullet rows
+  var featureRows = lens.features.map(function(feat) {
+    return new d.Paragraph({
+      numbering: { reference: "bullets", level: 0 },
+      children: [new d.TextRun({ text: feat, color: grayHex, font: "Arial", size: 22 })]
+    });
+  });
+
+  // Care instructions
+  var careList = [
+    "Always wash and dry hands before handling contact lenses",
+    "Use only fresh contact lens solution — never reuse old solution",
+    "Clean and rinse the lens case after each use; replace every 3 months",
+    "Remove lenses before swimming, showering, or sleeping (unless extended wear)",
+    "Replace lenses strictly as per the recommended schedule",
+    "Visit your eye care professional regularly for check-ups",
+    "If redness, pain, or blurred vision occurs, remove lenses and see a doctor"
+  ];
+
+  var careRows = careList.map(function(item, i) {
+    return new d.Paragraph({
+      numbering: { reference: "numbers", level: 0 },
+      children: [new d.TextRun({ text: item, color: grayHex, font: "Arial", size: 22 })]
+    });
+  });
+
+  var doc = new d.Document({
+    numbering: {
+      config: [
+        { reference: "bullets", levels: [{ level: 0, format: d.LevelFormat.BULLET, text: "•", alignment: d.AlignmentType.LEFT, style: { paragraph: { indent: { left: 720, hanging: 360 } } } }] },
+        { reference: "numbers", levels: [{ level: 0, format: d.LevelFormat.DECIMAL, text: "%1.", alignment: d.AlignmentType.LEFT, style: { paragraph: { indent: { left: 720, hanging: 360 } } } }] }
+      ]
+    },
+    styles: {
+      default: { document: { run: { font: "Arial", size: 22 } } }
+    },
+    sections: [{
+      properties: {
+        page: {
+          size: { width: 12240, height: 15840 },
+          margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 }
+        }
+      },
+      headers: {
+        default: new d.Header({
+          children: [
+            new d.Paragraph({
+              border: { bottom: { style: d.BorderStyle.SINGLE, size: 8, color: goldHex, space: 1 } },
+              children: [
+                new d.TextRun({ text: "EyeonicHUB", bold: true, color: goldHex, font: "Arial", size: 28 }),
+                new d.TextRun({ text: "  |  Contact Lens Specification Sheet", color: grayHex, font: "Arial", size: 22 })
+              ]
+            })
+          ]
+        })
+      },
+      footers: {
+        default: new d.Footer({
+          children: [
+            new d.Paragraph({
+              border: { top: { style: d.BorderStyle.SINGLE, size: 4, color: "DDDDDD", space: 1 } },
+              alignment: d.AlignmentType.CENTER,
+              children: [
+                new d.TextRun({ text: "EyeonicHUB | Shop 12, Eyeonic Plaza, M.A. Jinnah Road, Karachi | info@eyeonichub.com | +92 300 1234567", color: "999999", font: "Arial", size: 18 })
+              ]
+            })
+          ]
+        })
+      },
+      children: [
+
+        // ── PRODUCT NAME ──
+        new d.Paragraph({
+          spacing: { before: 200, after: 80 },
+          children: [
+            new d.TextRun({ text: lens.name, bold: true, color: darkHex, font: "Arial", size: 52 })
+          ]
+        }),
+
+        // ── BRAND + TYPE ──
+        new d.Paragraph({
+          spacing: { after: 40 },
+          children: [
+            new d.TextRun({ text: lens.brand + "  ·  " + typeLabel, color: goldHex, font: "Arial", size: 24 })
+          ]
+        }),
+
+        // ── BADGE ──
+        ...(lens.badge ? [new d.Paragraph({
+          spacing: { after: 200 },
+          children: [new d.TextRun({ text: lens.badge, bold: true, color: goldHex, font: "Arial", size: 22 })]
+        })] : [new d.Paragraph({ spacing: { after: 160 }, children: [] })]),
+
+        // ── DESCRIPTION ──
+        new d.Paragraph({
+          spacing: { after: 320 },
+          border: { left: { style: d.BorderStyle.SINGLE, size: 12, color: goldHex, space: 8 } },
+          indent: { left: 240 },
+          children: [new d.TextRun({ text: lens.description, italics: true, color: grayHex, font: "Arial", size: 24 })]
+        }),
+
+        // ── SECTION: TECHNICAL SPECIFICATIONS ──
+        new d.Paragraph({
+          spacing: { before: 160, after: 120 },
+          border: { bottom: { style: d.BorderStyle.SINGLE, size: 4, color: goldHex, space: 4 } },
+          children: [new d.TextRun({ text: "Technical Specifications", bold: true, color: darkHex, font: "Arial", size: 28 })]
+        }),
+
+        new d.Table({
+          width: { size: 9360, type: d.WidthType.DXA },
+          columnWidths: [3000, 6360],
+          rows: [
+            specRow("Material", lens.specs.material),
+            specRow("Water Content", lens.specs.waterContent),
+            specRow("Oxygen Transmission", lens.specs.oxygenTransmission),
+            specRow("Diameter", lens.specs.diameter),
+            specRow("Base Curve", lens.specs.baseCurve),
+            specRow("Replacement Schedule", lens.specs.replacement),
+            specRow("Price", "$" + lens.price + " per box"),
+            specRow("Category", typeLabel)
+          ]
+        }),
+
+        // ── SECTION: KEY FEATURES ──
+        new d.Paragraph({
+          spacing: { before: 360, after: 120 },
+          border: { bottom: { style: d.BorderStyle.SINGLE, size: 4, color: goldHex, space: 4 } },
+          children: [new d.TextRun({ text: "Key Features", bold: true, color: darkHex, font: "Arial", size: 28 })]
+        }),
+
+        ...featureRows,
+
+        // ── SECTION: CARE INSTRUCTIONS ──
+        new d.Paragraph({
+          spacing: { before: 360, after: 120 },
+          border: { bottom: { style: d.BorderStyle.SINGLE, size: 4, color: goldHex, space: 4 } },
+          children: [new d.TextRun({ text: "Lens Care Instructions", bold: true, color: darkHex, font: "Arial", size: 28 })]
+        }),
+
+        ...careRows,
+
+        // ── DISCLAIMER ──
+        new d.Paragraph({
+          spacing: { before: 400, after: 80 },
+          border: { top: { style: d.BorderStyle.SINGLE, size: 4, color: "EEEEEE", space: 6 } },
+          children: [
+            new d.TextRun({ text: "⚠  Important: ", bold: true, color: "CC3300", font: "Arial", size: 20 }),
+            new d.TextRun({ text: "Contact lenses require a valid prescription. Consult your eye care professional before purchase. This document is for informational purposes only.", color: "888888", font: "Arial", size: 20, italics: true })
+          ]
+        }),
+
+        // ── THANK YOU ──
+        new d.Paragraph({
+          spacing: { before: 200 },
+          alignment: d.AlignmentType.CENTER,
+          children: [new d.TextRun({ text: "Thank you for choosing EyeonicHUB! 👁", bold: true, color: goldHex, font: "Arial", size: 24 })]
+        })
+
+      ]
+    }]
+  });
+
+  d.Packer.toBlob(doc).then(function(blob) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = lens.name.replace(/ /g, '_') + '_Specs.docx';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+    showToast('Word File Downloaded!', '#27ae60', 'fa-file-word');
+  }).catch(function(err) {
+    console.error('docx error:', err);
+    showToast('Download failed', '#e74c3c', 'fa-exclamation-circle');
+  });
+}
+
+/* ========== TOAST ========== */
+function showToast(msg, color, icon) {
+  var toast = document.getElementById('toast');
+  toast.innerHTML = '<i class="fas ' + (icon || 'fa-check') + '"></i> ' + msg;
+  toast.style.backgroundColor = color;
+  toast.style.display = 'flex';
+  setTimeout(function() { toast.style.display = 'none'; }, 2000);
+}
+
+/* ========== NAV ICONS ========== */
+function updateNavIcons() {
+  var container = document.getElementById('navIcons');
+  if(!container) return;
+  var cartCount = Eyeonic.cart.reduce(function(sum, i){ return sum + (i.qty || 1); }, 0);
+  var wishCount = Eyeonic.wishlist.length;
+  container.innerHTML =
+    '<button class="nav-icon-btn" onclick="alert(\'Search\')"><i class="fas fa-search"></i></button>' +
+    '<button class="nav-icon-btn" onclick="event.stopPropagation();"><i class="fas fa-heart"></i>' + (wishCount > 0 ? '<span class="wish-badge">' + wishCount + '</span>' : '') + '</button>' +
+    '<button class="nav-icon-btn" onclick="window.location.href=\'checkout.html\'"><i class="fas fa-shopping-bag"></i>' + (cartCount > 0 ? '<span class="cart-badge">' + cartCount + '</span>' : '') + '</button>';
+}
+
+/* ========== RENDER CARDS ========== */
+function renderLenses(type) {
+  var grid = document.getElementById('lensGrid');
+  if(!grid) return;
+  var filtered = (type === 'all') ? lensData : lensData.filter(function(l){ return l.type === type; });
+  var html = '';
+  for(var i = 0; i < filtered.length; i++) {
+    var l = filtered[i];
+    var featuresHtml = l.features.map(function(f){ return '<span class="lens-feature">' + f + '</span>'; }).join('');
+    var badgeHtml = l.badge ? '<div class="lens-badge">' + l.badge + '</div>' : '';
+    var typeClass = l.type === 'daily' ? 'type-daily' : l.type === 'monthly' ? 'type-monthly' : l.type === 'colored' ? 'type-colored' : 'type-toric';
+    var typeLabel = l.type === 'daily' ? 'Daily' : l.type === 'monthly' ? 'Monthly' : l.type === 'colored' ? 'Colored' : 'Toric';
+
+    html += '<div class="lens-card">' +
+      badgeHtml +
+      '<div class="lens-img-wrap"><img src="' + l.img + '" alt="' + l.name + '" onerror="this.src=\'https://via.placeholder.com/300x200/1a1a1a/c9a84c?text=' + encodeURIComponent(l.name) + '\'"></div>' +
+      '<span class="lens-type-pill ' + typeClass + '">' + typeLabel + '</span>' +
+      '<div class="lens-brand">' + l.brand + '</div>' +
+      '<h3>' + l.name + '</h3>' +
+      '<p class="lens-desc">' + l.description + '</p>' +
+      '<div class="lens-features">' + featuresHtml + '</div>' +
+      '<div class="lens-specs-mini">' +
+        '<span><i class="fas fa-tint"></i> ' + l.specs.waterContent + ' water</span>' +
+        '<span><i class="fas fa-wind"></i> ' + l.specs.oxygenTransmission + '</span>' +
+      '</div>' +
+      '<div class="price-row"><span class="price">$' + l.price + '</span><span class="price-unit">/box</span></div>' +
+      '<div class="lens-actions">' +
+        '<button class="btn-cart" onclick="addLensToCart(' + l.id + ')"><i class="fas fa-shopping-bag"></i> Add to Cart</button>' +
+        '<button class="btn-wish" onclick="toggleLensWishlist(' + l.id + ')"><i class="fas fa-heart"></i></button>' +
+      '</div>' +
+      '<button class="btn-download" onclick="downloadLensSpecs(' + l.id + ')"><i class="fas fa-file-word"></i> Download Spec Sheet (.docx)</button>' +
+    '</div>';
+  }
+  grid.innerHTML = html;
+}
+
+renderLenses('all');
+updateNavIcons();
+
+/* ========== FILTER BUTTONS ========== */
+var lensBtns = document.querySelectorAll('.lens-btn');
+lensBtns.forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    lensBtns.forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderLenses(btn.getAttribute('data-type'));
+  });
+});
+
+/* ========== HAMBURGER ========== */
+var hamburger = document.getElementById('hamburger');
+var navLinks = document.getElementById('navLinks');
+if(hamburger && navLinks) { hamburger.addEventListener('click', function() { navLinks.classList.toggle('show'); }); }
+window.addEventListener('scroll', function() { var n = document.querySelector('.navbar'); if(n) n.classList.toggle('scrolled', window.scrollY > 50); });
+</script>
+
+<!-- Toast -->
+<div id="toast" style="position:fixed;bottom:30px;right:30px;color:white;padding:12px 24px;border-radius:50px;font-weight:600;display:none;align-items:center;gap:10px;z-index:9999;animation:slideIn 0.3s ease;box-shadow:0 5px 20px rgba(0,0,0,0.2);"></div>
+
+<style>
+@keyframes slideIn { from{transform:translateX(100px);opacity:0} to{transform:translateX(0);opacity:1} }
+
+/* ── Extra card styles ── */
+.lens-card { position:relative; transition:all 0.3s ease; }
+.lens-card:hover { transform:translateY(-8px); border-color:var(--gold); }
+
+.lens-badge {
+  position:absolute; top:12px; right:12px; z-index:2;
+  background:rgba(201,168,76,0.15); color:var(--gold);
+  border:1px solid var(--gold); border-radius:20px;
+  padding:4px 12px; font-size:11px; font-weight:600; letter-spacing:0.3px;
+}
+
+.lens-img-wrap { overflow:hidden; border-radius:12px; margin-bottom:14px; height:200px; background:#111; }
+.lens-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s ease; }
+.lens-card:hover .lens-img-wrap img { transform:scale(1.05); }
+
+.lens-type-pill {
+  display:inline-block; padding:3px 12px; border-radius:20px;
+  font-size:11px; font-weight:700; letter-spacing:0.5px; margin-bottom:8px;
+  text-transform:uppercase;
+}
+.type-daily   { background:rgba(59,130,246,0.15); color:#60a5fa; border:1px solid rgba(59,130,246,0.3); }
+.type-monthly { background:rgba(168,85,247,0.15); color:#c084fc; border:1px solid rgba(168,85,247,0.3); }
+.type-colored { background:rgba(244,63,94,0.15);  color:#fb7185; border:1px solid rgba(244,63,94,0.3); }
+.type-toric   { background:rgba(34,197,94,0.15);  color:#4ade80; border:1px solid rgba(34,197,94,0.3); }
+
+.lens-brand { font-size:12px; color:var(--gold); font-weight:600; letter-spacing:0.5px; margin-bottom:4px; text-transform:uppercase; }
+
+.lens-desc { color:var(--text-dim); font-size:13px; margin:8px 0 12px; line-height:1.5; }
+
+.lens-specs-mini {
+  display:flex; gap:16px; margin:12px 0;
+  font-size:12px; color:var(--text-dim);
+}
+.lens-specs-mini i { color:var(--gold); margin-right:4px; font-size:11px; }
+
+.price-row { display:flex; align-items:baseline; gap:4px; margin:14px 0 16px; }
+.price-unit { font-size:13px; color:var(--text-dim); }
+
+.lens-actions { display:flex; gap:10px; margin-bottom:10px; }
+
+.btn-cart {
+  flex:1; padding:10px 0; border:none; border-radius:10px;
+  background:var(--gold); color:#1a1a1a; font-weight:700; font-size:13px;
+  cursor:pointer; transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-cart:hover { background:#e0b84a; transform:translateY(-1px); }
+
+.btn-wish {
+  width:44px; height:44px; border-radius:10px; flex-shrink:0;
+  background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.3);
+  color:#f43f5e; font-size:16px; cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; justify-content:center;
+}
+.btn-wish:hover { background:rgba(244,63,94,0.25); transform:scale(1.05); }
+
+.btn-download {
+  width:100%; padding:10px; border-radius:10px;
+  background:rgba(23,162,74,0.1); border:1px solid rgba(23,162,74,0.3);
+  color:#4ade80; font-size:13px; font-weight:600; cursor:pointer;
+  transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn-download:hover { background:rgba(23,162,74,0.2); border-color:rgba(23,162,74,0.5); }
+
+/* ── Contact dropdown ── */
+.contact-dropdown .dropdown-menu { min-width:320px; padding:15px; }
+.contact-dropdown-menu li {
+  padding:8px 12px; color:var(--text-dim); font-size:13px;
+  list-style:none; display:flex; align-items:center; gap:12px;
+  border-bottom:1px solid var(--border);
+}
+.contact-dropdown-menu li:last-child { border-bottom:none; }
+.contact-dropdown-menu li i { color:var(--gold); width:20px; }
+.contact-dropdown:hover .dropdown-menu { opacity:1; visibility:visible; top:35px; transform:translateY(0); }
+</style>
+<script>
+(function(){
+  var brands=["Ray-Ban","Oakley","Gucci","Prada","Versace"];
+  var models={"Ray-Ban":["Aviator","Wayfarer","Clubmaster","Erika","Round Metal","Justin","New Wayfarer","Squared","Hexagonal","Oval","Caravan","Shooter","Outdoorsman","Balorama","Meteor","Orbit","Rangeman","Tech","Liteforce","Chromance","Active","Sport","Vintage","Retro","Classic","Modern","Urban","Nomad","Pioneer","Legend"],"Oakley":["Holbrook XL","Radar EV","Sport Shield","Jawbreaker","Flak 2.0","Encoder","Sutro","Kato","Plazma","Portal","M Frame","Half Jacket","Fast Jacket","Wind Jacket","Airbrake","Fallout","Frogskins","Gascan","Oil Rig","Batwolf","Crosshair","Det Cord","Dispatch","Gauge","Jupiter","Mainlink","Metal Plate","Minute","Monster Dog","Penny"],"Gucci":["Round Web","GG Marmont","Interlocking G","Horsebit","GG0062S","Acetate Square","Cat Eye","Oversized GG","Web Stripe","Bloom","Ace","Screener","Dionysus","Rajah","Zumi","1955 Horsebit","Marmont Round","Square Frame","Rectangular","Pilot","Geometric","Vintage Web","Emblem","Interlocking","Double G","GG Running","Flora","Tiger","Bee","Love"],"Prada":["Cat Eye Evolution","Linea Rossa","Symbole","Cinema","Re-Nylon","PR 19WS","Oversized Glamour","Square Frame","Round Frame","Aviator","Geometric","Triangle","Hexagon","Rectangle","Butterfly","Heart Shape","Shield","Sport","Linea Rossa Gold","Symbole Black","Cinema Black","Minimalist","Urban","Classic","Modern","Retro","Luxury","Premium","Signature","Iconic"],"Versace":["Medusa Biggie","Greca","La Medusa","VE2266","VE2183","Medusa Head","Baroque","Greek Key","Gold Collection","Black Crystal","Red Glow","Blue Sapphire","Green Emerald","Purple Reign","White Pearl","Silver Line","Rose Gold","Platinum","Diamond Cut","Royal Flush","Emperor","Queen","King","Prince","Princess","Duke","Duchess","Lord","Lady","Noble"]};
+  var prices={"Ray-Ban":[189,219,249,179,259,199,229,269,289,209,239,279,299,159,169,189,219,249,279,309,179,199,229,259,289,319,169,189,209,229],"Oakley":[229,259,289,319,279,299,239,269,249,289,309,329,279,259,239,269,249,229,309,319,289,279,259,249,239,309,329,289,279,259],"Gucci":[389,419,449,479,409,439,469,499,389,419,449,479,409,439,469,499,389,419,449,479,409,439,469,499,389,419,449,479,409,439],"Prada":[459,489,519,549,479,509,539,569,459,489,519,549,479,509,539,569,459,489,519,549,479,509,539,569,459,489,519,549,479,509],"Versace":[529,559,589,619,549,579,609,639,529,559,589,619,549,579,609,639,529,559,589,619,549,579,609,639,529,559,589,619,549,579]};
+  var allP=[];var id=1;
+  brands.forEach(function(b){models[b].forEach(function(m,i){allP.push({id:id++,brand:b,name:b+" "+m,price:prices[b][i]});});});
+
+  function openSearch(){
+    if(document.getElementById("esOverlay"))return document.getElementById("esOverlay").style.display="flex";
+    var s=document.createElement("style");
+    s.textContent="#esOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:99999;display:flex;align-items:flex-start;justify-content:center;padding-top:80px;}"+"#esBox{background:#12121a;border:1.5px solid #c9a84c;border-radius:20px;width:90%;max-width:700px;padding:24px;}"+"#esInput{width:100%;background:#0a0a0f;border:1.5px solid rgba(201,168,76,0.5);border-radius:50px;padding:13px 20px 13px 46px;color:#e8e8f0;font-size:15px;outline:none;font-family:inherit;}"+"#esInput:focus{border-color:#c9a84c;}"+"#esInput::placeholder{color:#9090b0;}"+".es-wrap{position:relative;margin-bottom:16px;}"+".es-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#c9a84c;}"+".es-close{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:#9090b0;font-size:18px;cursor:pointer;}"+".es-close:hover{color:#c9a84c;}"+".es-results{max-height:420px;overflow-y:auto;}"+".es-results::-webkit-scrollbar{width:4px;}"+".es-results::-webkit-scrollbar-thumb{background:#c9a84c;border-radius:2px;}"+".es-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:5px;}"+".es-item:hover{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.25);}"+".es-brand{font-size:11px;color:#c9a84c;font-weight:600;letter-spacing:1px;text-transform:uppercase;}"+".es-name{font-size:14px;color:#e8e8f0;}"+".es-price{color:#c9a84c;font-weight:700;font-size:15px;}"+".es-empty{text-align:center;padding:40px;color:#9090b0;}"+".es-count{font-size:12px;color:#9090b0;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.07);}";
+    document.head.appendChild(s);
+    var o=document.createElement("div");o.id="esOverlay";
+    o.innerHTML="<div id=\"esBox\"><div class=\"es-wrap\"><i class=\"fas fa-search es-icon\"></i><input id=\"esInput\" placeholder=\"Search karo — brand, model...\"><button class=\"es-close\" onclick=\"closeSearch()\"><i class=\"fas fa-times\"></i></button></div><div id=\"esResults\"><div class=\"es-empty\"><i class=\"fas fa-search\" style=\"font-size:32px;color:rgba(201,168,76,0.3);display:block;margin-bottom:10px;\"></i>Koi bhi product search karo</div></div></div>";
+    document.body.appendChild(o);
+    o.addEventListener("click",function(e){if(e.target===o)closeSearch();});
+    document.getElementById("esInput").addEventListener("input",function(){doSearch(this.value);});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSearch();});
+    setTimeout(function(){document.getElementById("esInput").focus();},50);
+  }
+
+  function closeSearch(){var o=document.getElementById("esOverlay");if(o)o.style.display="none";}
+
+  function doSearch(q){
+    var r=document.getElementById("esResults");if(!r)return;
+    q=q.trim().toLowerCase();
+    if(!q){r.innerHTML="<div class=\"es-empty\"><i class=\"fas fa-search\" style=\"font-size:32px;color:rgba(201,168,76,0.3);display:block;margin-bottom:10px;\"></i>Koi bhi product search karo</div>";return;}
+    var res=allP.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1||p.brand.toLowerCase().indexOf(q)>-1;}).slice(0,15);
+    if(!res.length){r.innerHTML="<div class=\"es-empty\"><i class=\"fas fa-search\" style=\"font-size:32px;color:rgba(201,168,76,0.3);display:block;margin-bottom:10px;\"></i>\""+q+"\" nahi mila<br><small style=margin-top:8px;display:block>Ray-Ban, Oakley, Gucci, Prada ya Versace try karo</small></div>";return;}
+    var h="<div class=\"es-count\"><i class=\"fas fa-check-circle\" style=\"color:#c9a84c;margin-right:6px;\"></i>"+res.length+" product mile</div>";
+    res.forEach(function(p){h+="<div class=\"es-item\" onclick=\"window.location.href='product-detail.html?id="+p.id+"'\"><div><div class=\"es-brand\">"+p.brand+"</div><div class=\"es-name\">"+p.name+"</div></div><div class=\"es-price\">$"+p.price+"</div></div>";});
+    r.innerHTML=h;
+  }
+
+  window.openEyeonicSearch=openSearch;
+  window.closeSearch=closeSearch;
+
+  document.addEventListener("DOMContentLoaded",function(){
+    setTimeout(function(){
+      var btns=document.querySelectorAll(".nav-icon-btn");
+      btns.forEach(function(btn){
+        if(btn.querySelector(".fa-search")){
+          btn.onclick=function(e){e.stopPropagation();openSearch();};
+        }
+      });
+    },400);
+  });
+})();
+</script>
+
+</body>
+</html>

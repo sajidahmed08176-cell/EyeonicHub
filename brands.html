@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EyeonicHUB – All Brands</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo-img-link"><img src="./asset/image.png" alt="EyeonicHUB" class="nav-logo-svg"></a>
+    <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="brands.html" class="active">Brands <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="brands.html?brand=Ray-Ban">Ray-Ban</a></li>
+          <li><a href="brands.html?brand=Oakley">Oakley</a></li>
+          <li><a href="brands.html?brand=Gucci">Gucci</a></li>
+          <li><a href="brands.html?brand=Prada">Prada</a></li>
+          <li><a href="brands.html?brand=Versace">Versace</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="sunglasses.html">Sunglasses <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="sunglasses.html?brand=Ray-Ban">Ray-Ban</a></li>
+          <li><a href="sunglasses.html?brand=Oakley">Oakley</a></li>
+          <li><a href="sunglasses.html?brand=Gucci">Gucci</a></li>
+          <li><a href="sunglasses.html?brand=Prada">Prada</a></li>
+          <li><a href="sunglasses.html?brand=Versace">Versace</a></li>
+        </ul>
+      </li>
+      <li><a href="lenses.html">Lenses</a></li>
+      <li><a href="compare.html">Compare</a></li>
+      <li class="dropdown contact-dropdown">
+        <a href="contact.html">Contact <i class="fas fa-chevron-down"></i></a>
+        <ul class="dropdown-menu contact-dropdown-menu">
+          <li><i class="fas fa-map-marker-alt"></i> Shop 12, Eyeonic Plaza, M.A. Jinnah Road, Karachi</li>
+          <li><i class="fas fa-phone"></i> +92 300 1234567 | +92 21 34567890</li>
+          <li><i class="fas fa-envelope"></i> info@eyeonichub.com</li>
+          <li><i class="fas fa-clock"></i> Mon-Sat: 10AM-9PM | Sun: 12PM-7PM</li>
+        </ul>
+      </li>
+    </ul>
+    <div class="nav-icons" id="navIcons"></div>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Shop By <span>Brand</span></h1>
+  <p>Explore 150+ premium eyewear from top brands</p>
+</div>
+
+<div class="brand-filters">
+  <button class="filter-btn active" data-brand="all">All </button>
+  <button class="filter-btn" data-brand="Ray-Ban">Ray-Ban </button>
+  <button class="filter-btn" data-brand="Oakley">Oakley </button>
+  <button class="filter-btn" data-brand="Gucci">Gucci </button>
+  <button class="filter-btn" data-brand="Prada">Prada </button>
+  <button class="filter-btn" data-brand="Versace">Versace </button>
+</div>
+
+<div class="products-grid" id="brandsGrid"></div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><img src="./asset/image.png" alt="EyeonicHUB" style="height:70px;width:auto;display:block;margin-bottom:8px;"><p>Premium eyewear for the bold.</p><div class="social-icons"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div></div>
+    <div class="footer-col"><h5>Quick Links</h5><ul><li><a href="index.html">Home</a></li><li><a href="brands.html">Brands</a></li><li><a href="sunglasses.html">Sunglasses</a></li><li><a href="lenses.html">Lenses</a></li><li><a href="compare.html">Compare</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h5>Contact</h5><p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p><p><i class="fas fa-envelope"></i> info@eyeonichub.com</p><p><i class="fas fa-phone"></i> +92 300 1234567</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 EyeonicHUB. All Rights Reserved.</p></div>
+</footer>
+
+<script>
+var Eyeonic = { cart: [], wishlist: [] };
+function loadStorage() {
+  var c = localStorage.getItem('eyeonic_cart'), w = localStorage.getItem('eyeonic_wishlist');
+  if(c) Eyeonic.cart = JSON.parse(c);
+  if(w) Eyeonic.wishlist = JSON.parse(w);
+}
+function saveStorage() {
+  localStorage.setItem('eyeonic_cart', JSON.stringify(Eyeonic.cart));
+  localStorage.setItem('eyeonic_wishlist', JSON.stringify(Eyeonic.wishlist));
+}
+loadStorage();
+
+// ─────────────────────────────────────────────
+//  REAL PRODUCT DATA  (name · model no · frame · lens · gender)
+// ─────────────────────────────────────────────
+var brandProducts = [
+
+  // ══════════ RAY-BAN ══════════
+  {id:1,  brand:'Ray-Ban', name:'Aviator Classic',         model:'RB3025',  frame:'Gold Metal',          lens:'G-15 Green',         gender:'Unisex', price:154, oldPrice:null, rating:5},
+  {id:2,  brand:'Ray-Ban', name:'Wayfarer Original',       model:'RB2132',  frame:'Black Acetate',        lens:'G-15 Green',         gender:'Unisex', price:163, oldPrice:213,  rating:5},
+  {id:3,  brand:'Ray-Ban', name:'Clubmaster Classic',      model:'RB3016',  frame:'Tortoise/Gold',        lens:'G-15 Green',         gender:'Unisex', price:183, oldPrice:null, rating:4},
+  {id:4,  brand:'Ray-Ban', name:'Erika Classic',           model:'RB4171',  frame:'Matte Black Nylon',    lens:'Crystal Grey',       gender:'Unisex', price:163, oldPrice:null, rating:4},
+  {id:5,  brand:'Ray-Ban', name:'Round Metal',             model:'RB3447',  frame:'Gold Metal',           lens:'Crystal Green',      gender:'Unisex', price:163, oldPrice:213,  rating:5},
+  {id:6,  brand:'Ray-Ban', name:'Justin Classic',          model:'RB4165',  frame:'Rubber Black Nylon',   lens:'Grey Gradient',      gender:'Unisex', price:133, oldPrice:null, rating:4},
+  {id:7,  brand:'Ray-Ban', name:'New Wayfarer Classic',    model:'RB2132',  frame:'Black Acetate',        lens:'Crystal Green',      gender:'Unisex', price:161, oldPrice:null, rating:5},
+  {id:8,  brand:'Ray-Ban', name:'Hexagonal Flat',          model:'RB3548N', frame:'Gold Metal',           lens:'Crystal Green',      gender:'Unisex', price:163, oldPrice:null, rating:4},
+  {id:9,  brand:'Ray-Ban', name:'Oval Sunglasses',         model:'RB3547N', frame:'Gold Metal',           lens:'Crystal Brown',      gender:'Unisex', price:154, oldPrice:null, rating:4},
+  {id:10, brand:'Ray-Ban', name:'Caravan Classic',         model:'RB3136',  frame:'Gold Metal',           lens:'Crystal Grey',       gender:'Unisex', price:154, oldPrice:199,  rating:5},
+  {id:11, brand:'Ray-Ban', name:'Shooter Classic',        model:'RB3138',  frame:'Gold Metal',           lens:'G-15 Green',         gender:'Male',   price:161, oldPrice:null, rating:4},
+  {id:12, brand:'Ray-Ban', name:'Outdoorsman Classic',     model:'RB3029',  frame:'Gold Metal',           lens:'G-15 Green',         gender:'Male',   price:170, oldPrice:null, rating:4},
+  {id:13, brand:'Ray-Ban', name:'Balorama',                model:'RB4089',  frame:'Havana Acetate',       lens:'Brown Gradient',     gender:'Unisex', price:189, oldPrice:239,  rating:5},
+  {id:14, brand:'Ray-Ban', name:'Meteor Classic',          model:'RB2168',  frame:'Black Acetate',        lens:'Crystal Grey',       gender:'Unisex', price:168, oldPrice:null, rating:4},
+  {id:15, brand:'Ray-Ban', name:'Orion Classic',           model:'RB2199',  frame:'Transparent Acetate',  lens:'Crystal Blue',       gender:'Unisex', price:175, oldPrice:null, rating:5},
+  {id:16, brand:'Ray-Ban', name:'Rangeman RB4397',         model:'RB4397',  frame:'Black Nylon',          lens:'Polarized Green',    gender:'Male',   price:203, oldPrice:null, rating:5},
+  {id:17, brand:'Ray-Ban', name:'Olympian Deluxe',         model:'RB3119',  frame:'Gold Metal',           lens:'Brown Gradient',     gender:'Unisex', price:163, oldPrice:213,  rating:4},
+  {id:18, brand:'Ray-Ban', name:'Liteforce Classic',       model:'RB4195',  frame:'Black Nylon',          lens:'Polarized Grey',     gender:'Unisex', price:179, oldPrice:null, rating:4},
+  {id:19, brand:'Ray-Ban', name:'Chromance Aviator',       model:'RB3025CH', frame:'Silver Metal',        lens:'Chromance Blue',     gender:'Unisex', price:213, oldPrice:263,  rating:5},
+  {id:20, brand:'Ray-Ban', name:'Active Lifestyle',        model:'RB4361M', frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:191, oldPrice:null, rating:4},
+  {id:21, brand:'Ray-Ban', name:'Sport Series RB3674M',    model:'RB3674M', frame:'Silver Metal',         lens:'Polarized Blue',     gender:'Male',   price:216, oldPrice:null, rating:5},
+  {id:22, brand:'Ray-Ban', name:'Vintage Square RB2228',   model:'RB2228',  frame:'Havana Acetate',       lens:'Brown Classic',      gender:'Unisex', price:175, oldPrice:225,  rating:4},
+  {id:23, brand:'Ray-Ban', name:'Retro Round RB4246',      model:'RB4246',  frame:'Tortoise Acetate',     lens:'Crystal Green',      gender:'Unisex', price:168, oldPrice:null, rating:4},
+  {id:24, brand:'Ray-Ban', name:'Classic Icons RB3447V',   model:'RB3447V', frame:'Gold Metal',           lens:'Clear (Optical)',    gender:'Unisex', price:156, oldPrice:null, rating:5},
+  {id:25, brand:'Ray-Ban', name:'Modern Pilot RB3584N',    model:'RB3584N', frame:'Gold Metal',           lens:'Dark Grey Classic',  gender:'Unisex', price:179, oldPrice:229,  rating:4},
+  {id:26, brand:'Ray-Ban', name:'Urban Wayfarer RB4440V',  model:'RB4440V', frame:'Black Acetate',        lens:'Clear (Optical)',    gender:'Unisex', price:168, oldPrice:null, rating:4},
+  {id:27, brand:'Ray-Ban', name:'Nomad RB4355',            model:'RB4355',  frame:'Sand Acetate',         lens:'Dark Grey',          gender:'Unisex', price:188, oldPrice:238,  rating:5},
+  {id:28, brand:'Ray-Ban', name:'Pioneer RB4262',          model:'RB4262',  frame:'Black Nylon',          lens:'Polarized Grey',     gender:'Male',   price:196, oldPrice:null, rating:4},
+  {id:29, brand:'Ray-Ban', name:'Legend RB3716',           model:'RB3716',  frame:'Gold Metal',           lens:'G-15 Green',         gender:'Unisex', price:184, oldPrice:null, rating:5},
+  {id:30, brand:'Ray-Ban', name:'Boyfriend RB4298',        model:'RB4298',  frame:'Tortoise Acetate',     lens:'Brown Gradient',     gender:'Female', price:179, oldPrice:229,  rating:4},
+
+  // ══════════ OAKLEY ══════════
+  {id:31, brand:'Oakley', name:'Holbrook XL',              model:'OO9417',  frame:'Matte Black',          lens:'Prizm Black',        gender:'Male',   price:213, oldPrice:null, rating:5},
+  {id:32, brand:'Oakley', name:'Radar EV Path',            model:'OO9208',  frame:'Polished White',       lens:'Prizm Ruby',         gender:'Male',   price:233, oldPrice:283,  rating:5},
+  {id:33, brand:'Oakley', name:'Sport Shield',             model:'OO9205',  frame:'Matte Black',          lens:'Prizm Road',         gender:'Unisex', price:223, oldPrice:null, rating:4},
+  {id:34, brand:'Oakley', name:'Jawbreaker',               model:'OO9290',  frame:'Matte Black',          lens:'Prizm Road',         gender:'Male',   price:253, oldPrice:303,  rating:5},
+  {id:35, brand:'Oakley', name:'Flak 2.0 XL',             model:'OO9188',  frame:'Polished Black',       lens:'Prizm Black Polar',  gender:'Unisex', price:243, oldPrice:null, rating:5},
+  {id:36, brand:'Oakley', name:'Encoder',                  model:'OO9471',  frame:'Matte Black Ink',      lens:'Prizm Road Black',   gender:'Unisex', price:263, oldPrice:313,  rating:5},
+  {id:37, brand:'Oakley', name:'Sutro',                    model:'OO9406',  frame:'Matte Black',          lens:'Prizm Black',        gender:'Unisex', price:203, oldPrice:null, rating:4},
+  {id:38, brand:'Oakley', name:'Kato',                     model:'OO9455',  frame:'Polished Black',       lens:'Prizm Black',        gender:'Unisex', price:273, oldPrice:null, rating:5},
+  {id:39, brand:'Oakley', name:'Plazma',                   model:'OO9019',  frame:'Matte Black Ink',      lens:'Prizm Black Polar',  gender:'Unisex', price:233, oldPrice:283,  rating:5},
+  {id:40, brand:'Oakley', name:'Portal X',                 model:'OO9460',  frame:'Polished Black',       lens:'Prizm Black Polar',  gender:'Unisex', price:263, oldPrice:null, rating:5},
+  {id:41, brand:'Oakley', name:'M Frame Heater',           model:'OO9059',  frame:'Matte Black',          lens:'Grey',               gender:'Male',   price:163, oldPrice:213,  rating:4},
+  {id:42, brand:'Oakley', name:'Half Jacket 2.0 XL',       model:'OO9154',  frame:'Polished Black',       lens:'Prizm Black Polar',  gender:'Male',   price:183, oldPrice:null, rating:4},
+  {id:43, brand:'Oakley', name:'Fast Jacket XL',           model:'OO9156',  frame:'Matte Black',          lens:'Prizm Road',         gender:'Male',   price:203, oldPrice:253,  rating:5},
+  {id:44, brand:'Oakley', name:'Wind Jacket 2.0',          model:'OO9418',  frame:'Matte Black',          lens:'Prizm Road',         gender:'Male',   price:213, oldPrice:null, rating:4},
+  {id:45, brand:'Oakley', name:'Airbrake XL',              model:'OO9188',  frame:'Matte White',          lens:'Prizm Torch Polar',  gender:'Unisex', price:243, oldPrice:null, rating:5},
+  {id:46, brand:'Oakley', name:'Fallout',                  model:'OO4044',  frame:'Polished Black',       lens:'Grey',               gender:'Unisex', price:193, oldPrice:243,  rating:4},
+  {id:47, brand:'Oakley', name:'Frogskins Classic',        model:'OO9013',  frame:'Matte Black',          lens:'Grey',               gender:'Unisex', price:163, oldPrice:null, rating:5},
+  {id:48, brand:'Oakley', name:'Gascan',                   model:'OO9014',  frame:'Matte Black',          lens:'Black Iridium',      gender:'Male',   price:153, oldPrice:203,  rating:4},
+  {id:49, brand:'Oakley', name:'Oil Rig',                  model:'OO9081',  frame:'Polished Black',       lens:'Black Iridium',      gender:'Male',   price:173, oldPrice:null, rating:4},
+  {id:50, brand:'Oakley', name:'Batwolf',                  model:'OO9101',  frame:'Polished Black',       lens:'Black Iridium',      gender:'Male',   price:183, oldPrice:233,  rating:5},
+  {id:51, brand:'Oakley', name:'Crosshair 2.0',            model:'OO4044',  frame:'Gunmetal Metal',       lens:'Grey',               gender:'Male',   price:193, oldPrice:null, rating:4},
+  {id:52, brand:'Oakley', name:'Det Cord',                 model:'OO9253',  frame:'Matte Black',          lens:'Grey',               gender:'Male',   price:203, oldPrice:null, rating:4},
+  {id:53, brand:'Oakley', name:'Dispatch 2',               model:'OO9150',  frame:'Polished Black',       lens:'Grey',               gender:'Unisex', price:163, oldPrice:213,  rating:4},
+  {id:54, brand:'Oakley', name:'Gauge 8 L',                model:'OO4124',  frame:'Satin Black',          lens:'Grey',               gender:'Male',   price:183, oldPrice:null, rating:4},
+  {id:55, brand:'Oakley', name:'Jupiter Squared',          model:'OO9135',  frame:'Polished Black',       lens:'Violet Iridium',     gender:'Unisex', price:193, oldPrice:243,  rating:5},
+  {id:56, brand:'Oakley', name:'Mainlink XL',              model:'OO9264',  frame:'Matte Black',          lens:'Prizm Black Polar',  gender:'Male',   price:213, oldPrice:null, rating:5},
+  {id:57, brand:'Oakley', name:'Metal Plate',              model:'OO4036',  frame:'Antique Pewter',       lens:'VR28',               gender:'Male',   price:203, oldPrice:253,  rating:4},
+  {id:58, brand:'Oakley', name:'Minute 2.0',               model:'OO4039',  frame:'Gunmetal',             lens:'Grey',               gender:'Male',   price:173, oldPrice:null, rating:4},
+  {id:59, brand:'Oakley', name:'Monster Dog',              model:'OO9028',  frame:'Polished Black',       lens:'Black Iridium',      gender:'Male',   price:183, oldPrice:233,  rating:4},
+  {id:60, brand:'Oakley', name:'Penny',                    model:'OO4069',  frame:'Gunmetal',             lens:'Grey',               gender:'Unisex', price:193, oldPrice:null, rating:5},
+
+  // ══════════ GUCCI ══════════
+  {id:61, brand:'Gucci', name:'Round Web GG0061S',         model:'GG0061S', frame:'Gold Metal',           lens:'Grey',               gender:'Female', price:395, oldPrice:495,  rating:5},
+  {id:62, brand:'Gucci', name:'GG Marmont GG0808S',        model:'GG0808S', frame:'Gold/Black Acetate',   lens:'Brown Gradient',     gender:'Female', price:425, oldPrice:null, rating:5},
+  {id:63, brand:'Gucci', name:'Interlocking G GG1648S',    model:'GG1648S', frame:'Black Acetate',        lens:'Grey',               gender:'Unisex', price:445, oldPrice:545,  rating:4},
+  {id:64, brand:'Gucci', name:'Horsebit GG1228S',          model:'GG1228S', frame:'Gold Metal',           lens:'Brown',              gender:'Female', price:415, oldPrice:null, rating:5},
+  {id:65, brand:'Gucci', name:'Geometric GG0062S',         model:'GG0062S', frame:'Ruthenium Metal',      lens:'Green',              gender:'Unisex', price:375, oldPrice:475,  rating:4},
+  {id:66, brand:'Gucci', name:'Acetate Square GG0276S',    model:'GG0276S', frame:'Black Acetate',        lens:'Grey',               gender:'Unisex', price:385, oldPrice:null, rating:4},
+  {id:67, brand:'Gucci', name:'Cat Eye GG0369S',           model:'GG0369S', frame:'Black/Crystal',        lens:'Grey',               gender:'Female', price:435, oldPrice:535,  rating:5},
+  {id:68, brand:'Gucci', name:'Oversized Round GG0634S',   model:'GG0634S', frame:'Brown Havana',         lens:'Brown Gradient',     gender:'Female', price:455, oldPrice:null, rating:5},
+  {id:69, brand:'Gucci', name:'Web Stripe GG0516S',        model:'GG0516S', frame:'Black Acetate',        lens:'Grey',               gender:'Unisex', price:395, oldPrice:495,  rating:4},
+  {id:70, brand:'Gucci', name:'Bloom GG0354S',             model:'GG0354S', frame:'Ivory Acetate',        lens:'Pink Gradient',      gender:'Female', price:445, oldPrice:null, rating:5},
+  {id:71, brand:'Gucci', name:'Ace GG0208S',               model:'GG0208S', frame:'Tortoise Acetate',     lens:'Brown',              gender:'Unisex', price:385, oldPrice:485,  rating:4},
+  {id:72, brand:'Gucci', name:'Screener GG0597S',          model:'GG0597S', frame:'Black Acetate',        lens:'Grey',               gender:'Unisex', price:415, oldPrice:null, rating:4},
+  {id:73, brand:'Gucci', name:'Dionysus GG0403S',          model:'GG0403S', frame:'Gold Metal',           lens:'Brown Gradient',     gender:'Unisex', price:465, oldPrice:565,  rating:5},
+  {id:74, brand:'Gucci', name:'Rectangular GG0439S',       model:'GG0439S', frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:405, oldPrice:null, rating:4},
+  {id:75, brand:'Gucci', name:'Pilot GG0528S',             model:'GG0528S', frame:'Gunmetal Metal',       lens:'Grey',               gender:'Male',   price:395, oldPrice:495,  rating:4},
+  {id:76, brand:'Gucci', name:'Double G GG1077S',          model:'GG1077S', frame:'Gold Metal',           lens:'Brown Gradient',     gender:'Female', price:475, oldPrice:null, rating:5},
+  {id:77, brand:'Gucci', name:'Flora GG0879S',             model:'GG0879S', frame:'Pink Acetate',         lens:'Pink Gradient',      gender:'Female', price:445, oldPrice:545,  rating:5},
+  {id:78, brand:'Gucci', name:'Tiger GG0884S',             model:'GG0884S', frame:'Black/Gold Acetate',   lens:'Brown',              gender:'Unisex', price:455, oldPrice:null, rating:4},
+  {id:79, brand:'Gucci', name:'Bee GG0818S',               model:'GG0818S', frame:'Black Acetate',        lens:'Grey',               gender:'Female', price:435, oldPrice:535,  rating:5},
+  {id:80, brand:'Gucci', name:'Love GG0982S',              model:'GG0982S', frame:'Gold/Red Metal',       lens:'Grey',               gender:'Female', price:465, oldPrice:null, rating:5},
+  {id:81, brand:'Gucci', name:'GG Running GG0488S',        model:'GG0488S', frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:405, oldPrice:505,  rating:4},
+  {id:82, brand:'Gucci', name:'Emblem GG0105S',            model:'GG0105S', frame:'Gold Metal',           lens:'Green',              gender:'Unisex', price:415, oldPrice:null, rating:4},
+  {id:83, brand:'Gucci', name:'Butterfly GG0544S',         model:'GG0544S', frame:'Black/Crystal',        lens:'Grey Gradient',      gender:'Female', price:455, oldPrice:555,  rating:5},
+  {id:84, brand:'Gucci', name:'Shield GG0651S',            model:'GG0651S', frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:475, oldPrice:null, rating:5},
+  {id:85, brand:'Gucci', name:'Retro Square GG0737S',      model:'GG0737S', frame:'Havana Acetate',       lens:'Brown',              gender:'Unisex', price:435, oldPrice:535,  rating:4},
+  {id:86, brand:'Gucci', name:'Rajah GG0663S',             model:'GG0663S', frame:'Black Acetate',        lens:'Grey',               gender:'Female', price:445, oldPrice:null, rating:4},
+  {id:87, brand:'Gucci', name:'Zumi GG0794S',              model:'GG0794S', frame:'Gold Metal',           lens:'Brown Gradient',     gender:'Female', price:465, oldPrice:565,  rating:5},
+  {id:88, brand:'Gucci', name:'1955 Horsebit GG0700S',     model:'GG0700S', frame:'Tortoise Acetate',     lens:'Brown Gradient',     gender:'Female', price:455, oldPrice:null, rating:5},
+  {id:89, brand:'Gucci', name:'Marmont Round GG0225S',     model:'GG0225S', frame:'Gold Metal',           lens:'Green',              gender:'Female', price:415, oldPrice:515,  rating:5},
+  {id:90, brand:'Gucci', name:'Luxury Heart GG0361S',      model:'GG0361S', frame:'Gold Metal',           lens:'Pink',               gender:'Female', price:495, oldPrice:null, rating:5},
+
+  // ══════════ PRADA ══════════
+  {id:91,  brand:'Prada', name:'Cat Eye SPR07Y',           model:'SPR07Y',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Female', price:395, oldPrice:495,  rating:5},
+  {id:92,  brand:'Prada', name:'Linea Rossa PS 51YS',      model:'PS 51YS', frame:'Matte Black Nylon',    lens:'Polarized Grey',     gender:'Unisex', price:355, oldPrice:null, rating:4},
+  {id:93,  brand:'Prada', name:'Symbole SPR17W',           model:'SPR17W',  frame:'White Acetate',        lens:'Grey Gradient',      gender:'Female', price:425, oldPrice:525,  rating:5},
+  {id:94,  brand:'Prada', name:'Cinema SPR19Z',            model:'SPR19Z',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Female', price:445, oldPrice:null, rating:5},
+  {id:95,  brand:'Prada', name:'Re-Nylon SPR22Z',          model:'SPR22Z',  frame:'Re-Nylon Black',       lens:'Dark Grey',          gender:'Unisex', price:415, oldPrice:515,  rating:4},
+  {id:96,  brand:'Prada', name:'Oversized Glamour SPR68W', model:'SPR68W',  frame:'Tortoise Acetate',     lens:'Brown Gradient',     gender:'Female', price:465, oldPrice:null, rating:5},
+  {id:97,  brand:'Prada', name:'Square Frame SPR56Y',      model:'SPR56Y',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:385, oldPrice:485,  rating:4},
+  {id:98,  brand:'Prada', name:'Round Frame SPR09Z',       model:'SPR09Z',  frame:'Gold Metal',           lens:'Brown Gradient',     gender:'Female', price:395, oldPrice:null, rating:4},
+  {id:99,  brand:'Prada', name:'Aviator SPR54Z',           model:'SPR54Z',  frame:'Silver Metal',         lens:'Grey',               gender:'Unisex', price:415, oldPrice:515,  rating:5},
+  {id:100, brand:'Prada', name:'Geometric SPR18Y',         model:'SPR18Y',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:405, oldPrice:null, rating:4},
+  {id:101, brand:'Prada', name:'Triangle SPR60V',          model:'SPR60V',  frame:'Gold Metal',           lens:'Clear (Optical)',    gender:'Female', price:395, oldPrice:495,  rating:4},
+  {id:102, brand:'Prada', name:'Hexagon SPR50W',           model:'SPR50W',  frame:'Black Acetate',        lens:'Grey',               gender:'Unisex', price:425, oldPrice:null, rating:5},
+  {id:103, brand:'Prada', name:'Rectangle PR 17WS',        model:'PR 17WS', frame:'Pale Gold Metal',      lens:'Brown Gradient',     gender:'Female', price:355, oldPrice:455,  rating:4},
+  {id:104, brand:'Prada', name:'Butterfly SPR12Y',         model:'SPR12Y',  frame:'Pink Gold Metal',      lens:'Pink Gradient',      gender:'Female', price:445, oldPrice:null, rating:5},
+  {id:105, brand:'Prada', name:'Heart Shape SPR02Y',       model:'SPR02Y',  frame:'Gold Metal',           lens:'Pink',               gender:'Female', price:475, oldPrice:575,  rating:5},
+  {id:106, brand:'Prada', name:'Sport Shield PS08VS',       model:'PS08VS',  frame:'Matte Black Nylon',    lens:'Polarized Grey',     gender:'Male',   price:365, oldPrice:null, rating:4},
+  {id:107, brand:'Prada', name:'Linea Rossa Gold PS53YS',  model:'PS53YS',  frame:'Gold Metal',           lens:'Brown Mirror',       gender:'Unisex', price:405, oldPrice:505,  rating:4},
+  {id:108, brand:'Prada', name:'Symbole Black SPR08Y',     model:'SPR08Y',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Female', price:435, oldPrice:null, rating:5},
+  {id:109, brand:'Prada', name:'Cinema Black SPR04Y',      model:'SPR04Y',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Female', price:455, oldPrice:555,  rating:5},
+  {id:110, brand:'Prada', name:'Minimalist PR 14WS',       model:'PR 14WS', frame:'Ivory Acetate',        lens:'Grey Gradient',      gender:'Female', price:345, oldPrice:null, rating:4},
+  {id:111, brand:'Prada', name:'Urban SPR01Z',             model:'SPR01Z',  frame:'Black/Blue Acetate',   lens:'Dark Blue',          gender:'Unisex', price:415, oldPrice:515,  rating:4},
+  {id:112, brand:'Prada', name:'Classic PR 21WS',          model:'PR 21WS', frame:'Tortoise Acetate',     lens:'Brown Gradient',     gender:'Unisex', price:365, oldPrice:null, rating:4},
+  {id:113, brand:'Prada', name:'Modern SPR11Y',            model:'SPR11Y',  frame:'Black Acetate',        lens:'Grey',               gender:'Unisex', price:425, oldPrice:525,  rating:5},
+  {id:114, brand:'Prada', name:'Retro SPR13Y',             model:'SPR13Y',  frame:'Havana Acetate',       lens:'Brown',              gender:'Unisex', price:415, oldPrice:null, rating:4},
+  {id:115, brand:'Prada', name:'Luxury Oval SPR40Y',       model:'SPR40Y',  frame:'Gold Metal',           lens:'Brown Gradient',     gender:'Female', price:455, oldPrice:555,  rating:5},
+  {id:116, brand:'Prada', name:'Premium Square SPR45Y',    model:'SPR45Y',  frame:'Tortoise Acetate',     lens:'Brown',              gender:'Unisex', price:445, oldPrice:null, rating:5},
+  {id:117, brand:'Prada', name:'Signature SPR30Y',         model:'SPR30Y',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Female', price:435, oldPrice:535,  rating:5},
+  {id:118, brand:'Prada', name:'Iconic PR 58WS',           model:'PR 58WS', frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:375, oldPrice:null, rating:4},
+  {id:119, brand:'Prada', name:'Linea Rossa PS23YS',       model:'PS23YS',  frame:'Grey Nylon',           lens:'Polarized Black',    gender:'Male',   price:355, oldPrice:455,  rating:4},
+  {id:120, brand:'Prada', name:'Ornate Cat Eye SPR14Y',    model:'SPR14Y',  frame:'Black/Crystal',        lens:'Grey Gradient',      gender:'Female', price:475, oldPrice:null, rating:5},
+
+  // ══════════ VERSACE ══════════
+  {id:121, brand:'Versace', name:'Medusa Biggie VE4361',   model:'VE4361',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:335, oldPrice:435,  rating:5},
+  {id:122, brand:'Versace', name:'Greca VE4387',           model:'VE4387',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:315, oldPrice:null, rating:5},
+  {id:123, brand:'Versace', name:'La Medusa VE4419',       model:'VE4419',  frame:'Transparent Acetate',  lens:'Grey Gradient',      gender:'Female', price:355, oldPrice:455,  rating:5},
+  {id:124, brand:'Versace', name:'VE2266 Pilot',           model:'VE2266',  frame:'Gold Metal',           lens:'Brown Gradient',     gender:'Unisex', price:305, oldPrice:null, rating:4},
+  {id:125, brand:'Versace', name:'Rectangular VE2183',     model:'VE2183',  frame:'Gold Metal',           lens:'Dark Grey',          gender:'Unisex', price:295, oldPrice:395,  rating:4},
+  {id:126, brand:'Versace', name:'Medusa Head VE4406',     model:'VE4406',  frame:'Black/Gold Acetate',   lens:'Dark Grey',          gender:'Unisex', price:345, oldPrice:null, rating:5},
+  {id:127, brand:'Versace', name:'Baroque VE4275',         model:'VE4275',  frame:'Havana Acetate',       lens:'Brown Gradient',     gender:'Unisex', price:325, oldPrice:425,  rating:4},
+  {id:128, brand:'Versace', name:'Greek Key VE4391',       model:'VE4391',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:335, oldPrice:null, rating:4},
+  {id:129, brand:'Versace', name:'Gold Collection VE2232', model:'VE2232',  frame:'Gold Metal',           lens:'Brown',              gender:'Female', price:365, oldPrice:465,  rating:5},
+  {id:130, brand:'Versace', name:'Black Crystal VE4346',   model:'VE4346',  frame:'Black/Crystal',        lens:'Grey',               gender:'Unisex', price:315, oldPrice:null, rating:4},
+  {id:131, brand:'Versace', name:'Red Glow VE4451',        model:'VE4451',  frame:'Red Acetate',          lens:'Dark Red Mirror',    gender:'Female', price:355, oldPrice:455,  rating:5},
+  {id:132, brand:'Versace', name:'Blue Sapphire VE4399',   model:'VE4399',  frame:'Blue Acetate',         lens:'Dark Blue',          gender:'Unisex', price:325, oldPrice:null, rating:4},
+  {id:133, brand:'Versace', name:'Medusa Wrap VE4404',     model:'VE4404',  frame:'Black Nylon',          lens:'Polarized Grey',     gender:'Male',   price:365, oldPrice:465,  rating:5},
+  {id:134, brand:'Versace', name:'VE2263 Aviator',         model:'VE2263',  frame:'Gold Metal',           lens:'Brown Gradient',     gender:'Male',   price:305, oldPrice:null, rating:4},
+  {id:135, brand:'Versace', name:'Versace VE4436',         model:'VE4436',  frame:'Black/Crystal',        lens:'Dark Grey',          gender:'Female', price:345, oldPrice:445,  rating:5},
+  {id:136, brand:'Versace', name:'VE4350 Butterfly',       model:'VE4350',  frame:'Black Acetate',        lens:'Grey Gradient',      gender:'Female', price:335, oldPrice:null, rating:5},
+  {id:137, brand:'Versace', name:'Rock Icons VE4338',      model:'VE4338',  frame:'Gold/Havana Metal',    lens:'Brown',              gender:'Unisex', price:315, oldPrice:415,  rating:4},
+  {id:138, brand:'Versace', name:'VE4375 Round',           model:'VE4375',  frame:'Black Acetate',        lens:'Grey',               gender:'Unisex', price:325, oldPrice:null, rating:4},
+  {id:139, brand:'Versace', name:'VE2220 Pilot',           model:'VE2220',  frame:'Silver Metal',         lens:'Grey',               gender:'Male',   price:295, oldPrice:395,  rating:4},
+  {id:140, brand:'Versace', name:'VE4423 Cat Eye',         model:'VE4423',  frame:'Gold/Black',           lens:'Brown Gradient',     gender:'Female', price:355, oldPrice:null, rating:5},
+  {id:141, brand:'Versace', name:'Medusa Icon VE4456',     model:'VE4456',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:375, oldPrice:475,  rating:5},
+  {id:142, brand:'Versace', name:'VE2241 Rectangular',     model:'VE2241',  frame:'Gold Metal',           lens:'Grey',               gender:'Male',   price:305, oldPrice:null, rating:4},
+  {id:143, brand:'Versace', name:'VE4411 Oversized',       model:'VE4411',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Female', price:345, oldPrice:445,  rating:4},
+  {id:144, brand:'Versace', name:'VE4440 Greca Logo',      model:'VE4440',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:355, oldPrice:null, rating:5},
+  {id:145, brand:'Versace', name:'VE4458 Medusa Chain',    model:'VE4458',  frame:'Gold Metal Chain',     lens:'Brown Gradient',     gender:'Female', price:415, oldPrice:515,  rating:5},
+  {id:146, brand:'Versace', name:'Virtus VE4415',          model:'VE4415',  frame:'Dark Havana',          lens:'Brown',              gender:'Unisex', price:335, oldPrice:null, rating:4},
+  {id:147, brand:'Versace', name:'VE4467 Square',          model:'VE4467',  frame:'Black Acetate',        lens:'Dark Grey',          gender:'Unisex', price:345, oldPrice:445,  rating:4},
+  {id:148, brand:'Versace', name:'Medusa Plaque VE4459',   model:'VE4459',  frame:'Gold/Black',           lens:'Brown Gradient',     gender:'Female', price:385, oldPrice:null, rating:5},
+  {id:149, brand:'Versace', name:'VE2257 Aviator',         model:'VE2257',  frame:'Gold Metal',           lens:'Light Grey',         gender:'Unisex', price:305, oldPrice:405,  rating:4},
+  {id:150, brand:'Versace', name:'Noble VE4471',           model:'VE4471',  frame:'Black/Crystal',        lens:'Grey Gradient',      gender:'Female', price:395, oldPrice:null, rating:5}
+];
+
+// ─────────────────────────────────────────────
+//  IMAGE MAP — same order as original
+// ─────────────────────────────────────────────
+var brandImageMap = {
+  'Ray-Ban': [
+    'https://i.pinimg.com/webp85/1200x/b5/77/0c/b5770c59a302364f9906369fc0e36cd8.webp','https://i.pinimg.com/736x/2e/be/bb/2ebebb5dfa71506e9d7bc4d7b5c80376.jpg','https://i.pinimg.com/736x/9e/4a/56/9e4a5669de389fba795df145c39e2eab.jpg','https://i.pinimg.com/1200x/67/5d/66/675d666563c7bc53fe6fb2ccd5fe99f8.jpg','https://i.pinimg.com/1200x/55/5f/71/555f71276050d0343a32b3c9f3f478dc.jpg',
+    'https://i.pinimg.com/736x/d9/3d/88/d93d889abf61f8e79c7e27dcb1e8e045.jpg','https://i.pinimg.com/736x/1f/d7/bc/1fd7bc6cc716bdc35a8060557a37091f.jpg','https://i.pinimg.com/736x/38/0c/77/380c7760a5f15de8ebdd8b73f95849cc.jpg','https://i.pinimg.com/736x/cd/f7/e0/cdf7e0fb0f2514f4af6b3e615635e9c6.jpg','https://i.pinimg.com/736x/bc/4b/83/bc4b839d19f92ee06c4e52697ffad646.jpg',
+    'https://i.pinimg.com/1200x/11/83/46/11834618559399bf231b5161a143416b.jpg','https://i.pinimg.com/1200x/71/fd/be/71fdbe4068b92d60f801cbb10822763c.jpg','https://i.pinimg.com/736x/6a/36/c8/6a36c83ac75c22e4196f8df8f5c3184d.jpg','https://i.pinimg.com/736x/f8/cb/bf/f8cbbff39670c897627cbd6a424a6b8f.jpg','https://i.pinimg.com/1200x/46/82/da/4682da4d2a1ea7a28a54a3a3a8b1909b.jpg',
+    'https://i.pinimg.com/1200x/6a/4a/78/6a4a787944e86845e9315aff5b419f53.jpg','https://i.pinimg.com/1200x/6a/49/9b/6a499b249a648fc724b1add5bb239a29.jpg','https://i.pinimg.com/736x/18/4f/5f/184f5f9bdc1cf2b62ecce2a0e25a89a9.jpg','https://i.pinimg.com/1200x/3f/ad/fd/3fadfd282c63dd889a45d5cce6288953.jpg','https://i.pinimg.com/1200x/0d/3a/75/0d3a75e653f88fc799b30d733f4f94e5.jpg',
+    'https://i.pinimg.com/736x/9e/2f/e7/9e2fe78e53a59c4e65787bdd69646503.jpg','https://i.pinimg.com/1200x/55/6d/91/556d910a685e0835c2a55e9dc4f7b9f2.jpg','https://i.pinimg.com/736x/15/9e/29/159e2953cf9a216a18d782d4352b4238.jpg','https://i.pinimg.com/736x/3f/4a/bc/3f4abc625fbce9441fbcff28c6ecf231.jpg','https://i.pinimg.com/736x/8c/d9/63/8cd963b04ec9cfd7b9dfc6168d765446.jpg',
+    'https://i.pinimg.com/736x/ed/f4/62/edf462b494c5d143923c9b2da70cfc4e.jpg','https://i.pinimg.com/1200x/55/ea/4d/55ea4dcee2854f76eda3663dbb3b66df.jpg','https://i.pinimg.com/736x/c8/92/1d/c8921d3df14dbeb0f963695478dd5e3d.jpg','https://i.pinimg.com/736x/fe/b0/48/feb048615d93d2f37cae065136266b6f.jpg','https://i.pinimg.com/736x/ad/19/4f/ad194f7c6802954c13199e8f6eddb2a4.jpg'
+  ],
+  'Oakley': [
+    'https://i.pinimg.com/1200x/3e/dd/4e/3edd4e6a6b2ba300f366b4844c46f13b.jpg','https://i.pinimg.com/1200x/5d/e2/fa/5de2fa30307e72d42aa2d4bb73271832.jpg','https://i.pinimg.com/1200x/09/b3/7e/09b37e2b63e6694fddc67b77de14a937.jpg','https://i.pinimg.com/1200x/25/72/c6/2572c6ed6ddf72c1d29b4cfad3892409.jpg','https://i.pinimg.com/1200x/a5/46/1a/a5461a32b72152d18d6eb8dca74d3e20.jpg',
+    'https://i.pinimg.com/1200x/b2/d5/e6/b2d5e62e00abadc29264ca8e6405600b.jpg','https://i.pinimg.com/1200x/21/7c/fc/217cfcef517fdcbc367c5975f49e49aa.jpg','https://i.pinimg.com/1200x/2b/b1/52/2bb152cae5f5e288598daded7fcb4f75.jpg','https://i.pinimg.com/1200x/62/c2/a0/62c2a015b1bd609866f7df9cb8eee50a.jpg','https://i.pinimg.com/1200x/70/45/fb/7045fbc71c65cc5e974ade57c3b14a91.jpg',
+    'https://i.pinimg.com/1200x/23/c9/69/23c969e3bcf076bdff0f79089fc350d0.jpg','https://i.pinimg.com/1200x/d9/bc/ec/d9bcec469d49dff627b1280e852e788d.jpg','https://i.pinimg.com/1200x/8f/74/ed/8f74ed42e9e2d8977b17984002690718.jpg','https://i.pinimg.com/1200x/4f/a6/01/4fa6012ad03897c9d83557badc98669a.jpg','https://i.pinimg.com/1200x/8e/f2/11/8ef21193bc6343074de9768843a53cd6.jpg',
+    'https://i.pinimg.com/1200x/d6/61/9f/d6619fd5ff1bba7df8b6038284ad503d.jpg','https://i.pinimg.com/1200x/95/88/62/958862349808894233226a8ddec55fb1.jpg','https://i.pinimg.com/1200x/7d/67/b0/7d67b0f146e7e9c014240ceb219625ea.jpg','https://i.pinimg.com/1200x/e6/da/2e/e6da2e135a4ffc792438db5cf7535563.jpg','https://i.pinimg.com/1200x/74/4b/75/744b759110ee8e8499b663f516cd9732.jpg',
+    'https://i.pinimg.com/736x/33/5b/53/335b53ae854d13ea75907df27171cede.jpg','https://i.pinimg.com/1200x/e8/aa/36/e8aa36bfc9f00118cc9d7cdea0337756.jpg','https://i.pinimg.com/736x/9d/26/14/9d261471a7335c89605ce1643c2184d7.jpg','https://i.pinimg.com/1200x/e6/d1/fa/e6d1fafb7f1d9a77559eec591c6b3d39.jpg','https://i.pinimg.com/1200x/fa/11/0c/fa110c3b72f55083d3adf3a9fe9b4fdb.jpg',
+    'https://i.pinimg.com/1200x/fc/82/f1/fc82f1dc553ba5a194a8d6521a2b2f80.jpg','https://i.pinimg.com/1200x/c5/40/fb/c540fb1b72586924cb88db0f00cb2529.jpg','https://i.pinimg.com/1200x/26/80/29/268029b65fa3e722cbabfe6fa3e55c27.jpg','https://i.pinimg.com/1200x/ea/40/0a/ea400a8421e3141746b1828547942419.jpg','https://i.pinimg.com/1200x/ae/29/d5/ae29d58f3c74346e53266c826ebd6cea.jpg'
+  ],
+  'Gucci': [
+    'https://i.pinimg.com/1200x/55/aa/e6/55aae6a6c320a36bce06e094aa2af6b9.jpg','https://i.pinimg.com/1200x/d7/dc/84/d7dc8438f68d5743ac3d9276c02a4262.jpg','https://i.pinimg.com/1200x/e0/7d/30/e07d30f4179136ad5d91750d9aa47780.jpg','https://i.pinimg.com/1200x/4f/9f/73/4f9f73eb631831d9f355602fe7dde28c.jpg','https://i.pinimg.com/1200x/c4/26/78/c42678de4fbf4b5fd7b72bb0fe6bae86.jpg',
+    'https://i.pinimg.com/1200x/d5/f5/1a/d5f51a6aac4b642263a83fe05b553859.jpg','https://i.pinimg.com/1200x/18/04/38/180438f5454cd9eec65c440ae9c372c3.jpg','https://i.pinimg.com/1200x/f2/f6/96/f2f696d81d779b71d2421fcacf0dfeb5.jpg','https://i.pinimg.com/1200x/aa/dc/b9/aadcb983110f39c0df8b69936d76c72c.jpg','https://i.pinimg.com/1200x/21/0e/db/210edb8c5232d41c9db6d7a3cc1699e4.jpg',
+    'https://i.pinimg.com/1200x/99/f5/8c/99f58cd115069dbcea80c839ba924efb.jpg','https://i.pinimg.com/1200x/16/5f/d3/165fd34745067c4224cc2c152473af79.jpg','https://i.pinimg.com/1200x/9f/e6/8b/9fe68bd03209a18fc99b2988846d7345.jpg','https://i.pinimg.com/1200x/26/44/48/264448d658cacb7cf7bf6e206519e292.jpg','https://i.pinimg.com/1200x/43/1b/c1/431bc1d678923b9f1c8f9349aea9f0e8.jpg',
+    'https://i.pinimg.com/1200x/5e/0c/53/5e0c538b9be774f861a0790e69f39d73.jpg','https://i.pinimg.com/1200x/0f/cc/16/0fcc162c00dff1589034d181df5c7647.jpg','https://i.pinimg.com/1200x/df/c7/95/dfc79574213a8a6e671d1df615b3f7b4.jpg','https://i.pinimg.com/1200x/58/37/75/5837751cd2f358ba73ecb37536770324.jpg','https://i.pinimg.com/736x/de/12/fd/de12fdce56ab100c1342aa502c29777b.jpg',
+    'https://i.pinimg.com/736x/f8/40/95/f84095b82b0434ee496c3bcbe8af6ce7.jpg','https://i.pinimg.com/736x/1a/28/5c/1a285c48b6b9c7622544091908ca6b76.jpg','https://i.pinimg.com/1200x/00/dc/72/00dc729c371a04b0b87fae34eba8bbc0.jpg','https://i.pinimg.com/1200x/49/3b/4b/493b4bf3e5e1c6b507878e77fbe3b181.jpg','https://i.pinimg.com/1200x/f4/5e/86/f45e8690ef4c38b8ee965ade7598f4c1.jpg',
+    'https://i.pinimg.com/736x/04/fc/89/04fc899b76708814a36cbcab498d25b3.jpg','https://i.pinimg.com/1200x/73/cc/fe/73ccfe4a9432845b661a9b6103c1d1e6.jpg','https://i.pinimg.com/736x/9b/30/b5/9b30b59846338f52d2400fc6b194d9b0.jpg','https://i.pinimg.com/1200x/bd/4c/ec/bd4cec7e3b5c72159b9807740c994c1f.jpg','https://i.pinimg.com/1200x/2b/61/34/2b613449664aeb67439a8df3f06aa8f7.jpg'
+  ],
+  'Prada': [
+    'https://i.pinimg.com/1200x/b5/f1/55/b5f155e9419d57c604a1f98320808760.jpg','https://i.pinimg.com/736x/34/69/32/346932ee1b5500c2c87c211640d1d32d.jpg','https://i.pinimg.com/736x/57/0a/a3/570aa3b8908140247a4991d1d89a0ae0.jpg','https://i.pinimg.com/736x/ec/c0/23/ecc0230bf7c8e5fdfcc6f0861eaa857e.jpg','https://i.pinimg.com/736x/65/62/52/656252973924241c4cf4fe1a08be697b.jpg',
+    'https://i.pinimg.com/1200x/ca/3f/59/ca3f597a2c6ecc7bb313c5684fccda69.jpg','https://i.pinimg.com/1200x/c4/e8/82/c4e882a731d5b4db0161cdb35ca0636c.jpg','https://i.pinimg.com/1200x/ea/6e/c6/ea6ec646f7071aef6a3697a99f912257.jpg','https://i.pinimg.com/1200x/0e/91/42/0e9142b692c767c867b4faa844b5b00c.jpg','https://i.pinimg.com/736x/67/28/b2/6728b230460930c5e2b4ae67e3b22e5b.jpg',
+    'https://i.pinimg.com/1200x/7e/7c/63/7e7c63b58e1f2baf998c2f5c0c386199.jpg','https://i.pinimg.com/736x/eb/d8/cc/ebd8cc69db3d70c60f123e744422d686.jpg','https://i.pinimg.com/1200x/9c/83/b8/9c83b8d54cdca03ab5ba52aef3dee947.jpg','https://i.pinimg.com/webp85/1200x/c0/7a/44/c07a44d207f1a40f69508101df7b3bfb.webp','https://i.pinimg.com/1200x/11/c4/99/11c49988ce77639717b671a2ea27b382.jpg',
+    'https://i.pinimg.com/1200x/9a/04/67/9a0467af7041161f0e8a90fad8b08648.jpg','https://i.pinimg.com/1200x/71/87/42/7187425a934dd295c75eb696ecdf6ac7.jpg','https://i.pinimg.com/1200x/61/92/3f/61923f14ed53f8cd341b55ac075fcd2a.jpg','https://i.pinimg.com/1200x/21/8b/c8/218bc82ac678d63d57ec00d941fef012.jpg','https://i.pinimg.com/1200x/41/89/22/418922f3021d1b4a0cce0df81d898210.jpg',
+    'https://i.pinimg.com/1200x/fc/d9/88/fcd988517280592009bd43f05842906d.jpg','https://i.pinimg.com/1200x/57/02/7a/57027ac39075b3219c48a58fd24025ae.jpg','https://i.pinimg.com/1200x/83/26/11/832611f891c7556e273fccdc8d3b69da.jpg','https://i.pinimg.com/1200x/a7/b5/fc/a7b5fcbf20c883b33661f03737e8ed0e.jpg','https://i.pinimg.com/1200x/81/9e/1a/819e1ad56cc5717f91def55a064d68a8.jpg',
+    'https://i.pinimg.com/1200x/6d/4f/b5/6d4fb52b6e2ff08e12d855ee9e2aa205.jpg','https://i.pinimg.com/1200x/d9/8c/0f/d98c0f4dabb578f77438dff4c0d2337b.jpg','https://i.pinimg.com/1200x/1a/2b/d8/1a2bd8c35845748b48c52ad1811089bb.jpg','https://i.pinimg.com/1200x/c2/c6/76/c2c6766bbf0f972396e2a5d7ed793dc5.jpg','https://i.pinimg.com/1200x/1b/95/51/1b9551f82fe6456bfb003303a65ca3e4.jpg'
+  ],
+  'Versace': [
+    'https://i.pinimg.com/736x/c6/45/45/c6454523b65dfff2108ee6a6f6b18f95.jpg','https://i.pinimg.com/736x/60/69/04/6069045babdd068dff15c8f1c5049976.jpg','https://i.pinimg.com/1200x/cd/46/42/cd4642d1618f8dab5c826a1c6b9ada2c.jpg','https://i.pinimg.com/736x/65/b5/48/65b54866f267c9e1585606ea26ff23be.jpg','https://i.pinimg.com/736x/de/33/53/de335340093956da8c9aa6b02c98e61a.jpg',
+    'https://i.pinimg.com/736x/be/ec/48/beec481d38e76f20dfabff8da9b12362.jpg','https://i.pinimg.com/1200x/e8/d9/25/e8d925d6640b8ac5549dbc884c923223.jpg','https://i.pinimg.com/1200x/30/71/40/30714038009dd9bd1529129d553b4248.jpg','https://i.pinimg.com/1200x/de/32/5f/de325fbe7f381e260499ce44306746d4.jpg','https://i.pinimg.com/1200x/32/88/59/3288598d7c32d6baa38fd31d88f11e06.jpg',
+    'https://i.pinimg.com/1200x/92/39/b2/9239b206df8768db5cd53d57476de7b2.jpg','https://i.pinimg.com/736x/ec/55/87/ec55876759549ea9d63867f1d095bf14.jpg','https://i.pinimg.com/1200x/04/07/5b/04075bc29e7d842e6595db810c1b8004.jpg','https://i.pinimg.com/736x/f2/be/79/f2be79c4607549076d3b48372628ba2e.jpg','https://i.pinimg.com/736x/13/6b/cd/136bcd8083355a6938c06e4fff193ebd.jpg',
+    'https://i.pinimg.com/736x/1e/ba/a4/1ebaa46b73078bd247e52acb29bfcb8c.jpg','https://i.pinimg.com/736x/4a/d9/2e/4ad92e556eb90b28bcdf19bddd8e061f.jpg','https://i.pinimg.com/736x/a4/ce/8c/a4ce8cc13cfd921cf697589794935952.jpg','https://i.pinimg.com/736x/4e/df/fa/4edffad36927b8a82dc086b6c2a6e495.jpg','https://i.pinimg.com/736x/5e/b8/05/5eb8056fc38dc07494bfa5fe835ee71d.jpg',
+    'https://i.pinimg.com/736x/9f/5d/ba/9f5dba59cc2867a42ba030a90a094805.jpg','https://i.pinimg.com/736x/bd/e5/db/bde5db93bf225614f28d42e343c8868d.jpg','https://i.pinimg.com/736x/67/8a/4b/678a4bb3f898caf687f6d28e6e90bf9a.jpg','https://i.pinimg.com/736x/f7/38/9f/f7389fe24683eba240d0b77353c1de50.jpg','https://i.pinimg.com/736x/97/7a/e3/977ae3b3025372e5a5ea4b7938e3c682.jpg',
+    'https://i.pinimg.com/736x/dd/39/a5/dd39a54211bd33c7deb97fff36452d3b.jpg','https://i.pinimg.com/736x/cf/3e/51/cf3e51e623f010c50dfca161e76ec2bc.jpg','https://i.pinimg.com/736x/25/41/f4/2541f491e41d56c5aee0fdc62dadf750.jpg','https://i.pinimg.com/736x/19/9d/3b/199d3b97ff323bdc1a52392264dc5ed4.jpg','https://i.pinimg.com/1200x/20/d4/64/20d46491efc4ce24007641470b0cf281.jpg'
+  ]
+};
+
+// assign images into product data
+var brandCounts = { 'Ray-Ban':0, 'Oakley':0, 'Gucci':0, 'Prada':0, 'Versace':0 };
+for(var i=0; i<brandProducts.length; i++){
+  var p = brandProducts[i];
+  p.img = brandImageMap[p.brand][brandCounts[p.brand]];
+  brandCounts[p.brand]++;
+}
+
+// ─── CART / WISHLIST ───
+function addToCart(id) {
+  var product = brandProducts.find(function(p){ return p.id===id; });
+  if(!product) return;
+  var found = Eyeonic.cart.find(function(c){ return c.id===id; });
+  if(found){ found.qty=(found.qty||1)+1; }
+  else { Eyeonic.cart.push({id:product.id,name:product.name,brand:product.brand,price:product.price,qty:1,img:product.img}); }
+  saveStorage(); updateNavIcons();
+  showToast('Added to Cart!','#c9a84c');
+}
+function toggleWishlist(id) {
+  var product = brandProducts.find(function(p){ return p.id===id; });
+  if(!product) return;
+  var idx = Eyeonic.wishlist.findIndex(function(w){ return w.id===id; });
+  if(idx===-1){ Eyeonic.wishlist.push(product); showToast('Added to Wishlist!','#f43f5e'); }
+  else { Eyeonic.wishlist.splice(idx,1); showToast('Removed from Wishlist!','#666'); }
+  saveStorage(); updateNavIcons();
+}
+function showToast(msg,color){
+  var t=document.getElementById('toast');
+  t.innerHTML='<i class="fas '+(msg.includes('Cart')?'fa-shopping-bag':'fa-heart')+'"></i> '+msg;
+  t.style.backgroundColor=color; t.style.display='flex';
+  setTimeout(function(){t.style.display='none';},1500);
+}
+function updateNavIcons(){
+  var c=document.getElementById('navIcons'); if(!c) return;
+  var cc=Eyeonic.cart.reduce(function(s,i){return s+(i.qty||1);},0);
+  var wc=Eyeonic.wishlist.length;
+  c.innerHTML='<button class="nav-icon-btn" onclick="alert(\'Search\')"><i class="fas fa-search"></i></button>'+
+    '<button class="nav-icon-btn"><i class="fas fa-heart"></i>'+(wc?'<span class="wish-badge">'+wc+'</span>':'')+
+    '</button><button class="nav-icon-btn" onclick="window.location.href=\'checkout.html\'"><i class="fas fa-shopping-bag"></i>'+(cc?'<span class="cart-badge">'+cc+'</span>':'')+
+    '</button>';
+}
+
+// ─── RENDER ───
+function renderBrands(brand) {
+  var grid = document.getElementById('brandsGrid'); if(!grid) return;
+  var filtered = (brand==='all') ? brandProducts : brandProducts.filter(function(p){ return p.brand===brand; });
+  var html = '';
+  for(var i=0; i<filtered.length; i++){
+    var p = filtered[i];
+    var stars=''; for(var s=0;s<p.rating;s++) stars+='★'; for(var s=p.rating;s<5;s++) stars+='☆';
+    var badge = p.oldPrice ? '<span class="badge-sale">Sale</span>' : '<span class="badge-new">New</span>';
+    var oldHtml = p.oldPrice ? '<span class="old-price">$'+p.oldPrice+'</span>' : '';
+    var genderIcon = p.gender==='Male' ? '♂' : p.gender==='Female' ? '♀' : '⚥';
+    html +=
+      '<div class="product-card">'+
+        '<div class="product-img-wrap">'+
+          '<div class="img-container"><img src="'+p.img+'" alt="'+p.name+'" onerror="this.src=\'https://via.placeholder.com/300x200/1a1a1a/c9a84c?text='+encodeURIComponent(p.name)+'\'"></div>'+
+          '<div class="product-overlay"><button class="quick-view" onclick="window.location.href=\'product-detail.html?id='+p.id+'\'">Quick View</button></div>'+
+          badge+
+          '<button class="wish-heart-btn" onclick="event.stopPropagation();toggleWishlist('+p.id+')"><i class="fas fa-heart"></i></button>'+
+        '</div>'+
+        '<div class="product-info">'+
+          '<span class="brand-tag">'+p.brand+'</span>'+
+          '<h4>'+p.name+'</h4>'+
+          '<div class="prod-model-row">'+
+            '<span class="model-num">'+p.model+'</span>'+
+            '<span class="gender-tag">'+genderIcon+' '+p.gender+'</span>'+
+          '</div>'+
+          '<div class="prod-details-row">'+
+            '<span title="Frame"><i class="fas fa-glasses"></i> '+p.frame+'</span>'+
+          '</div>'+
+          '<div class="prod-details-row">'+
+            '<span title="Lens"><i class="fas fa-circle" style="font-size:9px;"></i> '+p.lens+'</span>'+
+          '</div>'+
+          '<div class="price-row">'+
+            '<span class="price">$'+p.price+'</span>'+oldHtml+
+            '<div class="stars">'+stars+'</div>'+
+          '</div>'+
+          '<button class="add-cart" onclick="addToCart('+p.id+')"><i class="fas fa-shopping-bag"></i> Add to Cart</button>'+
+        '</div>'+
+      '</div>';
+  }
+  grid.innerHTML = html;
+}
+
+function getUrlParam(name){
+  var s=window.location.search, key=name+'=', st=s.indexOf(key);
+  if(st===-1) return null;
+  st+=key.length; var en=s.indexOf('&',st); if(en===-1) en=s.length;
+  return s.substring(st,en);
+}
+
+var urlBrand = getUrlParam('brand');
+var filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(function(btn){
+  if(urlBrand && btn.getAttribute('data-brand')===urlBrand) btn.classList.add('active');
+  btn.addEventListener('click', function(){
+    filterBtns.forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    renderBrands(btn.getAttribute('data-brand'));
+  });
+});
+
+renderBrands(urlBrand || 'all');
+if(urlBrand){ document.querySelector('[data-brand="all"]').classList.remove('active'); }
+updateNavIcons();
+
+var hamburger=document.getElementById('hamburger'), navLinks=document.getElementById('navLinks');
+if(hamburger&&navLinks){ hamburger.addEventListener('click',function(){ navLinks.classList.toggle('show'); }); }
+window.addEventListener('scroll',function(){ var n=document.querySelector('.navbar'); if(n) n.classList.toggle('scrolled',window.scrollY>50); });
+</script>
+
+<div id="toast" style="position:fixed;bottom:30px;right:30px;color:white;padding:12px 24px;border-radius:50px;font-weight:600;display:none;align-items:center;gap:10px;z-index:9999;animation:slideIn 0.3s ease;box-shadow:0 5px 20px rgba(0,0,0,0.2);"></div>
+
+<style>
+@keyframes slideIn { from{transform:translateX(100px);opacity:0} to{transform:translateX(0);opacity:1} }
+
+/* ── Extra product card detail styles ── */
+.prod-model-row {
+  display:flex; align-items:center; justify-content:space-between;
+  margin: 4px 0 6px;
+}
+.model-num {
+  font-size:12px; font-weight:700; letter-spacing:0.8px;
+  color:var(--gold); font-family:'DM Sans',sans-serif;
+  background:rgba(201,168,76,0.1); padding:2px 8px; border-radius:4px;
+  border:1px solid rgba(201,168,76,0.25);
+}
+.gender-tag {
+  font-size:11px; color:var(--text-dim); font-weight:500;
+}
+.prod-details-row {
+  font-size:12px; color:var(--text-dim); margin: 2px 0; line-height:1.5;
+  display:flex; align-items:center; gap:6px;
+}
+.prod-details-row i {
+  color:var(--gold); font-size:11px; flex-shrink:0;
+}
+
+/* Contact dropdown */
+.contact-dropdown .dropdown-menu { min-width:320px; padding:15px; }
+.contact-dropdown-menu li { padding:8px 12px; color:var(--text-dim); font-size:13px; list-style:none; display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--border); }
+.contact-dropdown-menu li:last-child { border-bottom:none; }
+.contact-dropdown-menu li i { color:var(--gold); width:20px; }
+.contact-dropdown:hover .dropdown-menu { opacity:1; visibility:visible; top:35px; transform:translateY(0); }
+</style>
+<script>
+(function(){
+  var brands=["Ray-Ban","Oakley","Gucci","Prada","Versace"];
+  var models={"Ray-Ban":["Aviator","Wayfarer","Clubmaster","Erika","Round Metal","Justin","New Wayfarer","Squared","Hexagonal","Oval","Caravan","Shooter","Outdoorsman","Balorama","Meteor","Orbit","Rangeman","Tech","Liteforce","Chromance","Active","Sport","Vintage","Retro","Classic","Modern","Urban","Nomad","Pioneer","Legend"],"Oakley":["Holbrook XL","Radar EV","Sport Shield","Jawbreaker","Flak 2.0","Encoder","Sutro","Kato","Plazma","Portal","M Frame","Half Jacket","Fast Jacket","Wind Jacket","Airbrake","Fallout","Frogskins","Gascan","Oil Rig","Batwolf","Crosshair","Det Cord","Dispatch","Gauge","Jupiter","Mainlink","Metal Plate","Minute","Monster Dog","Penny"],"Gucci":["Round Web","GG Marmont","Interlocking G","Horsebit","GG0062S","Acetate Square","Cat Eye","Oversized GG","Web Stripe","Bloom","Ace","Screener","Dionysus","Rajah","Zumi","1955 Horsebit","Marmont Round","Square Frame","Rectangular","Pilot","Geometric","Vintage Web","Emblem","Interlocking","Double G","GG Running","Flora","Tiger","Bee","Love"],"Prada":["Cat Eye Evolution","Linea Rossa","Symbole","Cinema","Re-Nylon","PR 19WS","Oversized Glamour","Square Frame","Round Frame","Aviator","Geometric","Triangle","Hexagon","Rectangle","Butterfly","Heart Shape","Shield","Sport","Linea Rossa Gold","Symbole Black","Cinema Black","Minimalist","Urban","Classic","Modern","Retro","Luxury","Premium","Signature","Iconic"],"Versace":["Medusa Biggie","Greca","La Medusa","VE2266","VE2183","Medusa Head","Baroque","Greek Key","Gold Collection","Black Crystal","Red Glow","Blue Sapphire","Green Emerald","Purple Reign","White Pearl","Silver Line","Rose Gold","Platinum","Diamond Cut","Royal Flush","Emperor","Queen","King","Prince","Princess","Duke","Duchess","Lord","Lady","Noble"]};
+  var prices={"Ray-Ban":[189,219,249,179,259,199,229,269,289,209,239,279,299,159,169,189,219,249,279,309,179,199,229,259,289,319,169,189,209,229],"Oakley":[229,259,289,319,279,299,239,269,249,289,309,329,279,259,239,269,249,229,309,319,289,279,259,249,239,309,329,289,279,259],"Gucci":[389,419,449,479,409,439,469,499,389,419,449,479,409,439,469,499,389,419,449,479,409,439,469,499,389,419,449,479,409,439],"Prada":[459,489,519,549,479,509,539,569,459,489,519,549,479,509,539,569,459,489,519,549,479,509,539,569,459,489,519,549,479,509],"Versace":[529,559,589,619,549,579,609,639,529,559,589,619,549,579,609,639,529,559,589,619,549,579,609,639,529,559,589,619,549,579]};
+  var allP=[];var id=1;
+  brands.forEach(function(b){models[b].forEach(function(m,i){allP.push({id:id++,brand:b,name:b+" "+m,price:prices[b][i]});});});
+
+  function openSearch(){
+    if(document.getElementById("esOverlay"))return document.getElementById("esOverlay").style.display="flex";
+    var s=document.createElement("style");
+    s.textContent="#esOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:99999;display:flex;align-items:flex-start;justify-content:center;padding-top:80px;}"+"#esBox{background:#12121a;border:1.5px solid #c9a84c;border-radius:20px;width:90%;max-width:700px;padding:24px;}"+"#esInput{width:100%;background:#0a0a0f;border:1.5px solid rgba(201,168,76,0.5);border-radius:50px;padding:13px 20px 13px 46px;color:#e8e8f0;font-size:15px;outline:none;font-family:inherit;}"+"#esInput:focus{border-color:#c9a84c;}"+"#esInput::placeholder{color:#9090b0;}"+".es-wrap{position:relative;margin-bottom:16px;}"+".es-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#c9a84c;}"+".es-close{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:#9090b0;font-size:18px;cursor:pointer;}"+".es-close:hover{color:#c9a84c;}"+".es-results{max-height:420px;overflow-y:auto;}"+".es-results::-webkit-scrollbar{width:4px;}"+".es-results::-webkit-scrollbar-thumb{background:#c9a84c;border-radius:2px;}"+".es-item{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:5px;}"+".es-item:hover{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.25);}"+".es-brand{font-size:11px;color:#c9a84c;font-weight:600;letter-spacing:1px;text-transform:uppercase;}"+".es-name{font-size:14px;color:#e8e8f0;}"+".es-price{color:#c9a84c;font-weight:700;font-size:15px;}"+".es-empty{text-align:center;padding:40px;color:#9090b0;}"+".es-count{font-size:12px;color:#9090b0;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.07);}";
+    document.head.appendChild(s);
+    var o=document.createElement("div");o.id="esOverlay";
+    o.innerHTML="<div id=\"esBox\"><div class=\"es-wrap\"><i class=\"fas fa-search es-icon\"></i><input id=\"esInput\" placeholder=\"Search karo — brand, model...\"><button class=\"es-close\" onclick=\"closeSearch()\"><i class=\"fas fa-times\"></i></button></div><div id=\"esResults\"><div class=\"es-empty\"><i class=\"fas fa-search\" style=\"font-size:32px;color:rgba(201,168,76,0.3);display:block;margin-bottom:10px;\"></i>Koi bhi product search karo</div></div></div>";
+    document.body.appendChild(o);
+    o.addEventListener("click",function(e){if(e.target===o)closeSearch();});
+    document.getElementById("esInput").addEventListener("input",function(){doSearch(this.value);});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSearch();});
+    setTimeout(function(){document.getElementById("esInput").focus();},50);
+  }
+
+  function closeSearch(){var o=document.getElementById("esOverlay");if(o)o.style.display="none";}
+
+  function doSearch(q){
+    var r=document.getElementById("esResults");if(!r)return;
+    q=q.trim().toLowerCase();
+    if(!q){r.innerHTML="<div class=\"es-empty\"><i class=\"fas fa-search\" style=\"font-size:32px;color:rgba(201,168,76,0.3);display:block;margin-bottom:10px;\"></i>Koi bhi product search karo</div>";return;}
+    var res=allP.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1||p.brand.toLowerCase().indexOf(q)>-1;}).slice(0,15);
+    if(!res.length){r.innerHTML="<div class=\"es-empty\"><i class=\"fas fa-search\" style=\"font-size:32px;color:rgba(201,168,76,0.3);display:block;margin-bottom:10px;\"></i>\""+q+"\" nahi mila<br><small style=margin-top:8px;display:block>Ray-Ban, Oakley, Gucci, Prada ya Versace try karo</small></div>";return;}
+    var h="<div class=\"es-count\"><i class=\"fas fa-check-circle\" style=\"color:#c9a84c;margin-right:6px;\"></i>"+res.length+" product mile</div>";
+    res.forEach(function(p){h+="<div class=\"es-item\" onclick=\"window.location.href='product-detail.html?id="+p.id+"'\"><div><div class=\"es-brand\">"+p.brand+"</div><div class=\"es-name\">"+p.name+"</div></div><div class=\"es-price\">$"+p.price+"</div></div>";});
+    r.innerHTML=h;
+  }
+
+  window.openEyeonicSearch=openSearch;
+  window.closeSearch=closeSearch;
+
+  document.addEventListener("DOMContentLoaded",function(){
+    setTimeout(function(){
+      var btns=document.querySelectorAll(".nav-icon-btn");
+      btns.forEach(function(btn){
+        if(btn.querySelector(".fa-search")){
+          btn.onclick=function(e){e.stopPropagation();openSearch();};
+        }
+      });
+    },400);
+  });
+})();
+</script>
+
+</body>
+</html>
